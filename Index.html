@@ -1,0 +1,2946 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="coastal">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2027 Sanctuary — Personal Life Dashboard</title>
+
+  <!-- Apple iPhone & Mac PWA Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="2027 Sanctuary" />
+  <meta name="theme-color" content="#102C36" />
+  <link id="apple-touch-icon-link" rel="apple-touch-icon" href="" />
+  <link id="manifest-link" rel="manifest" href="" />
+
+  <!-- Google Fonts: Plus Jakarta Sans & DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['DM Sans', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'DM Sans', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            canvas: 'var(--bg-canvas)',
+            surface: 'var(--bg-card)',
+            surfaceAlt: 'var(--bg-card-alt)',
+            borderWarm: 'var(--border-warm)',
+            ink: 'var(--text-primary)',
+            inkMuted: 'var(--text-secondary)',
+            terracotta: '#C24D2C',
+            coralClay: '#D96543',
+            cerulean: '#1E658C',
+            oceanBlue: '#2C7DA0',
+            aquaTeal: '#147A82',
+            forestSage: '#266B4E',
+            oliveMoss: '#3A8261',
+            ochre: '#C4821A',
+            warmBronze: '#A86B14',
+            velvetPlum: '#7A3554',
+            pineEmerald: '#1C5D4A',
+            russetBerry: '#A9434F',
+            amberGold: '#E6A83A',
+            indigoSlate: '#344A75',
+            indigoSlateLight: '#46639C',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    /* ========================================================================
+       THEME 1 (DEFAULT): COASTAL TERRACOTTA & DEEP BLUE
+       ======================================================================== */
+    :root, [data-theme="coastal"] {
+      --bg-canvas: #E6DDD0;
+      --bg-card: #FBF7F1;
+      --bg-card-alt: #F2EAE0;
+      --border-warm: #D4C5B3;
+      --text-primary: #1D1A18;
+      --text-secondary: #544B43;
+      --sidebar-bg: linear-gradient(180deg, #102C36 0%, #184250 100%);
+      --hero-bg: linear-gradient(135deg, #174354 0%, #246A84 62%, #B85232 100%);
+      --weather-bg: linear-gradient(145deg, #184E6B 0%, #2B789B 100%);
+      --nav-active-bg: #C65332;
+      --tint-terra: #F3DDD3;
+      --tint-blue: #D6E7F0;
+      --tint-teal: #CFE9EB;
+      --tint-sage: #D6E9DF;
+      --tint-ochre: #F4E6C4;
+      --tint-plum: #EBD9E2;
+      --tint-emerald: #D4E8DF;
+      --tint-berry: #F1DADF;
+      --tint-indigo: #D8E0F0;
+      --canvas-glow: radial-gradient(at 8% 6%, rgba(30, 101, 140, 0.14) 0px, transparent 45%),
+                     radial-gradient(at 92% 10%, rgba(194, 77, 44, 0.14) 0px, transparent 44%),
+                     radial-gradient(at 50% 96%, rgba(38, 107, 78, 0.11) 0px, transparent 48%);
+    }
+
+    /* ========================================================================
+       THEME 2: BOTANICAL EMERALD & SAFFRON
+       ======================================================================== */
+    [data-theme="botanical"] {
+      --bg-canvas: #E4E0D2;
+      --bg-card: #FCF9F2;
+      --bg-card-alt: #EFEBD9;
+      --border-warm: #CFC8B2;
+      --text-primary: #1A241E;
+      --text-secondary: #4C5A50;
+      --sidebar-bg: linear-gradient(180deg, #133126 0%, #1D4B3A 100%);
+      --hero-bg: linear-gradient(135deg, #164030 0%, #256B50 58%, #C4821A 100%);
+      --weather-bg: linear-gradient(145deg, #155159 0%, #237A82 100%);
+      --nav-active-bg: #C4821A;
+      --tint-terra: #F5DDD2;
+      --tint-blue: #D5E8EE;
+      --tint-teal: #CEEAE8;
+      --tint-sage: #D2EBDC;
+      --tint-ochre: #F6E6BC;
+      --tint-plum: #ECD8E3;
+      --tint-emerald: #CDE8D9;
+      --tint-berry: #F2D8DD;
+      --tint-indigo: #D7E0EE;
+      --canvas-glow: radial-gradient(at 10% 8%, rgba(38, 107, 78, 0.15) 0px, transparent 46%),
+                     radial-gradient(at 90% 12%, rgba(196, 130, 26, 0.16) 0px, transparent 46%);
+    }
+
+    /* ========================================================================
+       THEME 3: MIDNIGHT SLATE & SPICED ORCHARD (DARK MODE)
+       ======================================================================== */
+    [data-theme="midnight"] {
+      --bg-canvas: #131B26;
+      --bg-card: #1D2838;
+      --bg-card-alt: #253347;
+      --border-warm: #33465E;
+      --text-primary: #F5EFE6;
+      --text-secondary: #B4C2D1;
+      --sidebar-bg: linear-gradient(180deg, #0C131C 0%, #152232 100%);
+      --hero-bg: linear-gradient(135deg, #16384F 0%, #225B78 58%, #A84428 100%);
+      --weather-bg: linear-gradient(145deg, #164461 0%, #266E94 100%);
+      --nav-active-bg: #C65332;
+      --tint-terra: #382322;
+      --tint-blue: #1C3144;
+      --tint-teal: #18353D;
+      --tint-sage: #1B332C;
+      --tint-ochre: #382E1D;
+      --tint-plum: #33202E;
+      --tint-emerald: #17332C;
+      --tint-berry: #382028;
+      --tint-indigo: #1F2B42;
+      --canvas-glow: radial-gradient(at 12% 8%, rgba(44, 125, 160, 0.22) 0px, transparent 48%),
+                     radial-gradient(at 88% 12%, rgba(194, 77, 44, 0.18) 0px, transparent 46%);
+    }
+
+    html, body {
+      background-color: var(--bg-canvas);
+      background-image: var(--canvas-glow);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
+    }
+
+    .sidebar-surface { background: var(--sidebar-bg); }
+    .hero-surface { background: var(--hero-bg); }
+    .weather-surface { background: var(--weather-bg); }
+    .nav-active-pill { background-color: var(--nav-active-bg); color: #FFFFFF; }
+
+    .rich-card {
+      background-color: var(--bg-card);
+      border: 1.5px solid var(--border-warm);
+      box-shadow: 0 10px 26px -14px rgba(24, 20, 16, 0.22);
+    }
+
+    .tint-terra { background-color: var(--tint-terra); }
+    .tint-blue { background-color: var(--tint-blue); }
+    .tint-teal { background-color: var(--tint-teal); }
+    .tint-sage { background-color: var(--tint-sage); }
+    .tint-ochre { background-color: var(--tint-ochre); }
+    .tint-plum { background-color: var(--tint-plum); }
+    .tint-emerald { background-color: var(--tint-emerald); }
+    .tint-berry { background-color: var(--tint-berry); }
+    .tint-indigo { background-color: var(--tint-indigo); }
+
+    /* Dark mode input contrast */
+    [data-theme="midnight"] input,
+    [data-theme="midnight"] select,
+    [data-theme="midnight"] textarea {
+      background-color: #131B26 !important;
+      color: #F5EFE6 !important;
+      border-color: #3A4E68 !important;
+    }
+
+    .pb-safe { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.5rem); }
+    .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(128, 114, 98, 0.45); border-radius: 9999px; }
+
+    .progress-ring-circle {
+      transition: stroke-dashoffset 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+
+    .vision-masonry { column-count: 1; column-gap: 1.25rem; }
+    @media (min-width: 640px) { .vision-masonry { column-count: 2; } }
+    @media (min-width: 1024px) { .vision-masonry { column-count: 3; } }
+    .vision-item { break-inside: avoid; margin-bottom: 1.25rem; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in { animation: fadeIn 0.25s ease-out forwards; }
+    .touch-target { min-height: 44px; min-width: 44px; }
+  </style>
+</head>
+<body class="bg-canvas text-ink antialiased selection:bg-cerulean selection:text-white">
+
+  <!-- ==================== PWA ICON & MANIFEST BOOTSTRAP ==================== -->
+  <script>
+    (function initPWA() {
+      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#174354"/><stop offset="100%" stop-color="#C24D2C"/></linearGradient></defs>
+        <rect width="512" height="512" rx="112" fill="url(#g)"/>
+        <circle cx="256" cy="256" r="158" fill="none" stroke="#E6A83A" stroke-width="26" stroke-dasharray="780 210" stroke-linecap="round"/>
+        <text x="256" y="280" text-anchor="middle" fill="#FAF4EC" font-family="Plus Jakarta Sans, sans-serif" font-size="116" font-weight="800">27</text>
+      </svg>`;
+      const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+      const appleLink = document.getElementById('apple-touch-icon-link');
+      if (appleLink) appleLink.href = iconUrl;
+
+      const manifest = {
+        name: '2027 Sanctuary — Personal Life Dashboard',
+        short_name: '2027 Sanctuary',
+        start_url: '.',
+        display: 'standalone',
+        background_color: '#E6DDD0',
+        theme_color: '#102C36',
+        icons: [{ src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }]
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+      const manifestLink = document.getElementById('manifest-link');
+      if (manifestLink) manifestLink.href = URL.createObjectURL(blob);
+    })();
+  </script>
+
+  <!-- ==================== AUTHENTICATION MODAL SCREEN ==================== -->
+  <div id="auth-screen" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-md rich-card rounded-3xl overflow-hidden my-auto animate-fade-in">
+      <div class="hero-surface p-6 text-center text-white relative">
+        <button onclick="closeAuthScreen()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-sm font-bold">✕</button>
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-amberGold to-terracotta text-white flex items-center justify-center font-display font-extrabold text-xl shadow-lg mb-3">27</div>
+        <h1 class="font-display text-2xl font-extrabold tracking-tight">2027 Sanctuary</h1>
+        <p class="text-xs text-white/90 mt-1.5 leading-relaxed">Sign in with the same account on your MacBook and iPhone for private, real-time cloud synchronization.</p>
+      </div>
+
+      <div class="p-6">
+        <div class="grid grid-cols-2 gap-1.5 p-1 bg-surfaceAlt rounded-xl border border-borderWarm mb-5">
+          <button id="auth-tab-signin" onclick="setAuthMode('signin')" class="py-2 text-xs font-bold rounded-lg bg-cerulean text-white shadow-sm transition">Sign In</button>
+          <button id="auth-tab-signup" onclick="setAuthMode('signup')" class="py-2 text-xs font-bold rounded-lg text-inkMuted hover:text-ink transition">Create Account</button>
+        </div>
+
+        <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-4">
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-inkMuted mb-1.5">Email Address</label>
+            <input id="auth-email" type="email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl bg-white border border-borderWarm text-ink text-sm focus:outline-none focus:ring-2 focus:ring-cerulean" />
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-inkMuted">Password</label>
+              <button type="button" onclick="handlePasswordReset()" class="text-xs font-bold text-cerulean hover:underline">Forgot password?</button>
+            </div>
+            <input id="auth-password" type="password" required minlength="6" placeholder="••••••••" class="w-full px-4 py-3 rounded-xl bg-white border border-borderWarm text-ink text-sm focus:outline-none focus:ring-2 focus:ring-cerulean" />
+          </div>
+
+          <div id="auth-error" class="hidden text-xs font-semibold text-white bg-russetBerry rounded-xl p-3"></div>
+          <div id="auth-success" class="hidden text-xs font-semibold text-white bg-forestSage rounded-xl p-3"></div>
+
+          <button id="auth-submit-btn" type="submit" class="w-full py-3.5 rounded-xl bg-terracotta hover:bg-[#A63E20] text-white font-bold text-sm shadow-md transition touch-target">
+            Sign In to Sanctuary
+          </button>
+        </form>
+
+        <div class="mt-4 pt-4 border-t border-borderWarm flex flex-col gap-2">
+          <button onclick="handleGuestSignIn()" class="w-full py-2.5 rounded-xl bg-surfaceAlt hover:bg-borderWarm/50 text-ink text-xs font-bold transition">
+            Continue Privately on This Device
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN APP SHELL ==================== -->
+  <div id="app-shell" class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- DESKTOP LEFT SIDEBAR (Deep Coastal Petrol-Teal) -->
+    <aside id="desktop-sidebar" class="hidden lg:flex flex-col w-72 sidebar-surface text-[#FAF4EC] border-r border-white/10 sticky top-0 h-screen shrink-0 z-30 shadow-2xl">
+      <!-- Brand Header -->
+      <div class="p-5 border-b border-white/15 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#E6A83A] to-[#C24D2C] text-white flex items-center justify-center font-display font-extrabold text-lg shrink-0 shadow-lg ring-2 ring-white/20">
+            27
+          </div>
+          <div class="min-w-0">
+            <h1 id="sidebar-app-title" class="font-display font-extrabold text-base text-[#FAF4EC] truncate">2027 Sanctuary</h1>
+            <div class="flex items-center gap-1.5 mt-0.5">
+              <span id="desktop-sync-dot" class="w-2.5 h-2.5 rounded-full bg-[#4ADE80] ring-2 ring-[#4ADE80]/30"></span>
+              <span id="desktop-sync-text" class="text-[11px] font-semibold text-[#D6E6EC]">Synced</span>
+            </div>
+          </div>
+        </div>
+        <button onclick="switchView('settings')" title="Settings & Themes" class="p-2 rounded-xl text-[#E6A83A] hover:text-white hover:bg-white/15 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+
+      <!-- Navigation Groups by Cadence -->
+      <nav id="desktop-nav" class="flex-1 overflow-y-auto p-3.5 space-y-5"></nav>
+
+      <!-- Bottom Account & Install Bar -->
+      <div class="p-3.5 border-t border-white/15 space-y-2 bg-black/15">
+        <button onclick="openAuthScreen()" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold text-white bg-cerulean hover:bg-oceanBlue shadow-sm transition">
+          <span id="sidebar-user-label" class="truncate">Private Login / Sync</span>
+          <span>&rarr;</span>
+        </button>
+        <button onclick="openInstallModal()" class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-bold text-[#102C36] bg-amberGold hover:bg-[#F2B84B] transition">
+          <span>📱</span> Install on iPhone &amp; Mac
+        </button>
+      </div>
+    </aside>
+
+    <!-- MOBILE STICKY TOP HEADER -->
+    <header class="lg:hidden sticky top-0 z-30 sidebar-surface text-[#FAF4EC] border-b border-white/15 pt-safe shadow-md">
+      <div class="px-4 h-14 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-amberGold to-terracotta text-white flex items-center justify-center font-display font-extrabold text-sm shrink-0">27</div>
+          <div class="min-w-0">
+            <h1 id="mobile-app-title" class="font-display font-extrabold text-sm text-[#FAF4EC] truncate">2027 Sanctuary</h1>
+            <p id="mobile-view-subtitle" class="text-[11px] text-amberGold font-semibold truncate">Overview</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 text-[11px] font-semibold text-white">
+            <span id="mobile-sync-dot" class="w-2 h-2 rounded-full bg-[#4ADE80]"></span>
+            <span id="mobile-sync-text">Synced</span>
+          </span>
+          <button onclick="switchView('settings')" aria-label="Settings" class="p-2 rounded-xl text-amberGold hover:bg-white/10">⚙️</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT WORKSPACE -->
+    <main id="main-content" class="flex-1 min-w-0 px-4 sm:px-6 lg:px-8 py-5 lg:py-7 pb-24 lg:pb-10 max-w-7xl mx-auto w-full"></main>
+
+    <!-- MOBILE BOTTOM TAB NAVIGATION -->
+    <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 sidebar-surface text-[#FAF4EC] border-t border-white/15 pb-safe shadow-2xl">
+      <div class="grid grid-cols-5 h-16 max-w-lg mx-auto">
+        <button onclick="switchView('overview')" data-mobile-tab="overview" class="mobile-tab flex flex-col items-center justify-center gap-0.5 text-amberGold font-bold">
+          <span class="text-lg">🏠</span><span class="text-[10px]">Home</span>
+        </button>
+        <button onclick="switchView('calendar')" data-mobile-tab="calendar" class="mobile-tab flex flex-col items-center justify-center gap-0.5 text-white/75">
+          <span class="text-lg">📅</span><span class="text-[10px]">Calendar</span>
+        </button>
+        <button onclick="switchView('habits')" data-mobile-tab="habits" class="mobile-tab flex flex-col items-center justify-center gap-0.5 text-white/75">
+          <span class="text-lg">✅</span><span class="text-[10px]">Habits</span>
+        </button>
+        <button onclick="switchView('finances')" data-mobile-tab="finances" class="mobile-tab flex flex-col items-center justify-center gap-0.5 text-white/75">
+          <span class="text-lg">💰</span><span class="text-[10px]">Finances</span>
+        </button>
+        <button onclick="openMobileSheet()" class="flex flex-col items-center justify-center gap-0.5 text-white/75">
+          <span class="text-lg">☰</span><span class="text-[10px]">Sections</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ==================== MOBILE SLIDE-UP "ALL SECTIONS" SHEET ==================== -->
+  <div id="mobile-sheet" class="hidden fixed inset-0 z-50 lg:hidden">
+    <div onclick="closeMobileSheet()" class="absolute inset-0 bg-black/60 backdrop-blur-xs"></div>
+    <div class="absolute bottom-0 inset-x-0 sidebar-surface text-[#FAF4EC] rounded-t-3xl border-t border-white/15 max-h-[84vh] flex flex-col animate-fade-in pb-safe">
+      <div class="p-4 border-b border-white/15 flex items-center justify-between">
+        <span class="font-display font-extrabold text-base text-amberGold">All 2027 Sanctuary Sections</span>
+        <button onclick="closeMobileSheet()" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center font-bold">✕</button>
+      </div>
+      <div id="mobile-sheet-nav" class="p-4 overflow-y-auto space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- ==================== UNIVERSAL MODAL CONTAINER ==================== -->
+  <div id="modal-backdrop" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto">
+    <div class="w-full sm:max-w-lg rich-card rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col animate-fade-in">
+      <div class="px-5 py-4 bg-cerulean text-white flex items-center justify-between">
+        <h3 id="modal-title" class="font-display font-extrabold text-base">Modal</h3>
+        <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center font-bold">✕</button>
+      </div>
+      <div id="modal-body" class="p-5 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast-container" class="fixed top-4 right-4 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== APPLICATION LOGIC & FIREBASE SYNC ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithCustomToken,
+      signInAnonymously,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      sendPasswordResetEmail,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      collection,
+      onSnapshot,
+      addDoc,
+      deleteDoc
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. FIREBASE INITIALIZATION & LOCAL FALLBACK
+    // =========================================================================
+    const appId = typeof __app_id !== 'undefined' ? __app_id : '2027-sanctuary-rich';
+    const LOCAL_STORAGE_KEY = 'sanctuary_2027_rich_backup_v1';
+    let firebaseReady = false;
+    let app = null, auth = null, db = null;
+
+    try {
+      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+        const firebaseConfig = JSON.parse(__firebase_config);
+        app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+        firebaseReady = true;
+      }
+    } catch (err) {
+      console.warn('Firebase config unavailable, using local fallback:', err);
+      firebaseReady = false;
+    }
+
+    // =========================================================================
+    // 2. NAVIGATION DEFINITION (ORGANIZED BY CADENCE)
+    // =========================================================================
+    const NAV_GROUPS = [
+      {
+        label: 'Command Center',
+        items: [{ id: 'overview', label: 'Overview Dashboard', icon: '🏡', badge: '' }]
+      },
+      {
+        label: 'Daily Pillars',
+        items: [
+          { id: 'career', label: 'Career & Education', icon: '💼', badge: 'Daily' },
+          { id: 'business', label: 'Business', icon: '✨', badge: 'Daily' },
+          { id: 'health', label: 'Health & Wellness', icon: '🔥', badge: 'Daily' },
+          { id: 'homeGrowth', label: 'Home & Personal Growth', icon: '🌿', badge: 'Daily' }
+        ]
+      },
+      {
+        label: 'Weekly Pillar',
+        items: [{ id: 'faith', label: 'Faith & Sunday Rhythm', icon: '🕊️', badge: 'Weekly' }]
+      },
+      {
+        label: 'Monthly Pillars',
+        items: [
+          { id: 'finances', label: 'Finances & Budget', icon: '💰', badge: 'Monthly' },
+          { id: 'motherhood', label: 'Motherhood & Kids', icon: '💛', badge: 'Monthly' }
+        ]
+      },
+      {
+        label: 'Planning & Creative',
+        items: [
+          { id: 'calendar', label: '2027 Calendar', icon: '📅', badge: '' },
+          { id: 'habits', label: 'Habit Trackers', icon: '✅', badge: '' },
+          { id: 'deadlines', label: 'Work & Business Deadlines', icon: '⏰', badge: '' },
+          { id: 'journal', label: 'Journal', icon: '📖', badge: '' },
+          { id: 'vision', label: 'Vision Board', icon: '🎨', badge: '' },
+          { id: 'settings', label: 'Settings & Themes', icon: '⚙️', badge: '' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 3. DEFAULT 2027 DATA MODEL
+    // =========================================================================
+    const uidGen = () => 'id_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+    const todayISO = () => {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    };
+
+    function createDefaultState() {
+      return {
+        settings: {
+          title: '2027 Sanctuary',
+          theme: 'coastal', // 'coastal' | 'botanical' | 'midnight'
+          weekStart: 'sunday',
+          showRhythmOverlay: true,
+          workoutSlot: 'PM', // 'AM' | 'PM'
+          waterGoalOz: 100,
+          showImportedInToday: true,
+          weatherLocation: { name: 'Kaysville, UT', lat: 41.0352, lon: -111.9385 }
+        },
+        lastIcsImportBatch: null,
+        todos: [
+          { id: 'td_1', text: 'Pack kids’ school lunches & evening activity gear', priority: 'High', category: 'Motherhood', done: false },
+          { id: 'td_2', text: 'Review Q1 career & business deadlines', priority: 'High', category: 'Career', done: false },
+          { id: 'td_3', text: 'Fill 100 oz water bottle before 8 AM work block', priority: 'Medium', category: 'Health', done: false }
+        ],
+        scheduleChecks: {},
+        customScheduleBlocks: [],
+        goals: [
+          { id: 'g_cardio', title: 'Cardiovascular Activity', current: 42, target: 260, unit: 'sessions', color: '#C24D2C', track: 'rgba(194,77,44,0.22)', tint: 'tint-terra', badge: 'bg-terracotta' },
+          { id: 'g_career', title: 'Career Growth', current: 3, target: 12, unit: 'milestones', color: '#1E658C', track: 'rgba(30,101,140,0.22)', tint: 'tint-blue', badge: 'bg-cerulean' },
+          { id: 'g_water', title: 'Water Consumption', current: 64, target: 365, unit: 'days on goal', color: '#147A82', track: 'rgba(20,122,130,0.22)', tint: 'tint-teal', badge: 'bg-aquaTeal' },
+          { id: 'g_homestead', title: 'Homesteading', current: 5, target: 24, unit: 'projects', color: '#266B4E', track: 'rgba(38,107,78,0.22)', tint: 'tint-sage', badge: 'bg-forestSage' },
+          { id: 'g_strength', title: 'Strength-Training', current: 28, target: 156, unit: 'sessions', color: '#C4821A', track: 'rgba(196,130,26,0.22)', tint: 'tint-ochre', badge: 'bg-ochre' }
+        ],
+        countdowns: [
+          { id: 'cd_1', title: '2027 Q1 Reset', date: '2027-03-31', category: 'Personal Growth', accent: '#1E658C' },
+          { id: 'cd_2', title: 'Spring Homestead Planting', date: '2027-04-15', category: 'Homesteading', accent: '#266B4E' },
+          { id: 'cd_3', title: 'Summer Family Trip', date: '2027-07-10', category: 'Motherhood', accent: '#A9434F' },
+          { id: 'cd_4', title: 'Year-End 2027 Milestone', date: '2027-12-31', category: 'Career', accent: '#C4821A' }
+        ],
+        calendarEvents: [
+          { id: 'hol_1', title: "New Year's Day", date: '2027-01-01', time: 'All Day', category: 'Holiday', notes: 'Welcome to 2027!' },
+          { id: 'hol_2', title: 'MLK Jr. Day', date: '2027-01-18', time: 'All Day', category: 'Holiday', notes: 'Federal Holiday' },
+          { id: 'hol_3', title: "Presidents' Day", date: '2027-02-15', time: 'All Day', category: 'Holiday', notes: 'Federal Holiday' },
+          { id: 'hol_4', title: 'Easter Sunday', date: '2027-03-28', time: '09:00', category: 'Holiday', notes: 'Easter Church Service & Celebration' },
+          { id: 'hol_5', title: 'Memorial Day', date: '2027-05-31', time: 'All Day', category: 'Holiday', notes: 'Federal Holiday' },
+          { id: 'hol_6', title: 'Juneteenth', date: '2027-06-19', time: 'All Day', category: 'Holiday', notes: 'Federal Holiday' },
+          { id: 'hol_7', title: 'Independence Day', date: '2027-07-04', time: 'All Day', category: 'Holiday', notes: 'Fourth of July' },
+          { id: 'hol_8', title: 'Pioneer Day', date: '2027-07-24', time: 'All Day', category: 'Holiday', notes: 'Utah State Holiday' },
+          { id: 'hol_9', title: 'Labor Day', date: '2027-09-06', time: 'All Day', category: 'Holiday', notes: 'Federal Holiday' },
+          { id: 'hol_10', title: 'Halloween', date: '2027-10-31', time: '17:30', category: 'Celebration', notes: 'Costumes & Trick-or-Treating' },
+          { id: 'hol_11', title: 'Veterans Day', date: '2027-11-11', time: 'All Day', category: 'Holiday', notes: 'Federal Holiday' },
+          { id: 'hol_12', title: 'Thanksgiving Day', date: '2027-11-25', time: 'All Day', category: 'Holiday', notes: 'Family Gratitude & Feast' },
+          { id: 'hol_13', title: 'Christmas Day', date: '2027-12-25', time: 'All Day', category: 'Holiday', notes: 'Merry Christmas!' },
+          { id: 'cel_1', title: "Valentine's Day", date: '2027-02-14', time: 'All Day', category: 'Celebration', notes: 'Love & Appreciation' },
+          { id: 'cel_2', title: "Mother's Day", date: '2027-05-09', time: 'All Day', category: 'Celebration', notes: 'Celebrating Motherhood' },
+          { id: 'cel_3', title: 'Family Birthday (Edit Date)', date: '2027-04-10', time: 'All Day', category: 'Celebration', notes: 'Tap Edit to customize name & date.' },
+          { id: 'cel_4', title: 'Anniversary (Edit Date)', date: '2027-08-20', time: 'All Day', category: 'Celebration', notes: 'Tap Edit to customize date & plans.' },
+          { id: 'tgt_1', title: 'Q1 Cardio & Strength Checkpoint', date: '2027-03-31', time: '17:00', category: 'Personal Target', notes: 'Review Q1 workout consistency.' },
+          { id: 'tgt_2', title: 'Spring Homestead Planting Target', date: '2027-04-15', time: '14:00', category: 'Personal Target', notes: 'Prep raised beds & plant seedlings.' },
+          { id: 'tgt_3', title: 'Mid-Year Career & Finance Review', date: '2027-06-30', time: '16:30', category: 'Personal Target', notes: 'Audit savings goals & career milestones.' },
+          { id: 'tgt_4', title: 'Fall Harvest & Homestead Prep', date: '2027-10-15', time: '15:00', category: 'Personal Target', notes: 'Preserve harvest & winterize garden.' }
+        ],
+        dailyHabits: [
+          { id: 'dh_1', name: 'Cardiovascular Workout', category: 'Health', checks: {} },
+          { id: 'dh_2', name: 'Strength-Training', category: 'Health', checks: {} },
+          { id: 'dh_3', name: '100 oz Water Consumption', category: 'Health', checks: {} },
+          { id: 'dh_4', name: 'Scripture / Prayer Reflection', category: 'Faith', checks: {} },
+          { id: 'dh_5', name: 'Homestead / Home Reset', category: 'Home', checks: {} },
+          { id: 'dh_6', name: 'Evening Prep for Kids & Work', category: 'Motherhood', checks: {} },
+          { id: 'dh_7', name: 'Personal Growth Reading', category: 'Personal Growth', checks: {} }
+        ],
+        weeklyHabits: [
+          { id: 'wh_1', name: 'Sunday Church (2 hrs)', category: 'Faith', checks: {} },
+          { id: 'wh_2', name: 'Weekly Faith Study & Reset', category: 'Faith', checks: {} },
+          { id: 'wh_3', name: "Kids' Schedule & Activity Sync", category: 'Motherhood', checks: {} },
+          { id: 'wh_4', name: 'Weekly Homestead Planning', category: 'Home', checks: {} },
+          { id: 'wh_5', name: 'Monthly Budget & Tithing Check', category: 'Finances', checks: {} }
+        ],
+        deadlines: [
+          { id: 'dl_1', title: 'Q1 Leadership & Career Review Deck', domain: 'Work', priority: 'High', dueDate: '2027-01-22', status: 'In Progress', completed: false, notes: 'Compile 2027 impact metrics.' },
+          { id: 'dl_2', title: 'Launch Spring Client Offer', domain: 'Business', priority: 'High', dueDate: '2027-02-05', status: 'In Progress', completed: false, notes: 'Finalize pricing page & email sequence.' },
+          { id: 'dl_3', title: 'Annual Certification Renewal', domain: 'Work', priority: 'Medium', dueDate: '2027-03-15', status: 'Planned', completed: false, notes: 'Complete remaining 4 CEU credits.' }
+        ],
+        career: {
+          milestones: [
+            { id: 'cm_1', title: 'Lead cross-functional Q1 initiative', status: 'In Progress', targetDate: '2027-03-30' },
+            { id: 'cm_2', title: 'Complete executive communication workshop', status: 'Planned', targetDate: '2027-06-15' }
+          ],
+          notes: 'Focus on high-impact deep work during the 8:00 AM–4:00 PM Mon–Fri window.'
+        },
+        business: {
+          projects: [
+            { id: 'bp_1', name: 'Signature Digital Product', client: 'Direct', status: 'Active', value: 2500, notes: 'Outline modules and record lessons.' },
+            { id: 'bp_2', name: 'Q1 Consulting Retainer', client: 'Anchor Client', status: 'Active', value: 1800, notes: 'Weekly strategy check-in.' }
+          ],
+          notes: 'Dedicate 45 focused minutes daily to revenue-generating business actions.'
+        },
+        health: {
+          waterByDate: {},
+          workouts: [
+            { id: 'wk_1', date: '2027-01-04', type: 'Combo', slot: 'PM', durationMins: 90, notes: '45m zone-2 cardio + 45m lower body strength.' },
+            { id: 'wk_2', date: '2027-01-05', type: 'Cardio', slot: 'AM', durationMins: 65, notes: 'Early morning incline walk before school drop-off.' }
+          ]
+        },
+        homeGrowth: {
+          homesteadProjects: [
+            { id: 'hp_1', title: 'Plan 2027 raised garden beds', season: 'Winter', status: 'In Progress', notes: 'Order organic heirloom seeds.' },
+            { id: 'hp_2', title: 'Sourdough & pantry preservation', season: 'Spring', status: 'Planned', notes: 'Stock mason jars and lids.' },
+            { id: 'hp_3', title: 'Herb drying & fall harvest canning', season: 'Fall', status: 'Planned', notes: 'Tomato sauce, salsa, dried herbs.' }
+          ],
+          homeRoutines: [
+            { id: 'hr_1', title: 'Morning kitchen reset before school drop-off', done: false },
+            { id: 'hr_2', title: 'Evening 15-minute family tidy', done: false },
+            { id: 'hr_3', title: 'Sunday afternoon meal & lunch prep', done: false }
+          ],
+          readingList: [
+            { id: 'rl_1', title: 'Atomic Habits', author: 'James Clear', status: 'Reading' },
+            { id: 'rl_2', title: 'The Homesteader’s Natural Chicken Keeping', author: 'Amy Fewell', status: 'Planned' }
+          ]
+        },
+        faith: {
+          weeklyTheme: 'Steadfast Peace & Intentional Stewardship',
+          scripture: 'Proverbs 16:3 — Commit to the Lord whatever you do, and He will establish your plans.',
+          sermonNotes: 'Sunday 2-hour church rhythm (9:00 AM–11:00 AM): reflect on gratitude, family peace, and serving with joy.',
+          serviceGoals: 'Bring a meal to a neighbor this month and volunteer at Sunday class.',
+          prayers: [
+            { id: 'pr_1', text: 'Wisdom and energy to balance work, workouts, and motherhood with grace.', answered: false, date: '2027-01-03' },
+            { id: 'pr_2', text: 'Health, joy, and strong friendships for the kids this school year.', answered: true, date: '2027-01-03' }
+          ]
+        },
+        motherhood: {
+          children: [
+            { id: 'kid_1', name: 'Child 1', grade: 'Elementary', color: '#1E658C' },
+            { id: 'kid_2', name: 'Child 2', grade: 'Middle School', color: '#A9434F' }
+          ],
+          classes: [
+            { id: 'cl_1', childId: 'kid_1', subject: 'Mathematics', days: 'Mon–Fri', time: '08:30 AM', teacher: 'Room 104' },
+            { id: 'cl_2', childId: 'kid_2', subject: 'Science & Lab', days: 'Mon, Wed, Fri', time: '10:15 AM', teacher: 'Room 212' }
+          ],
+          assignments: [
+            { id: 'as_1', childId: 'kid_1', title: 'Reading Log & Book Report', subject: 'English', dueDate: '2027-01-15', completed: false },
+            { id: 'as_2', childId: 'kid_2', title: 'Science Fair Hypothesis Sheet', subject: 'Science', dueDate: '2027-01-20', completed: false }
+          ],
+          activities: [
+            { id: 'ac_1', childId: 'kid_1', name: 'Soccer Practice', days: 'Tue & Thu', time: '5:30 PM', location: 'Community Fields' },
+            { id: 'ac_2', childId: 'kid_2', name: 'Piano Lessons', days: 'Wed', time: '6:00 PM', location: 'Music Studio' }
+          ],
+          monthlyCheckin: 'Focus on unhurried bedtime chats and celebrating small wins each week.'
+        },
+        finances: {
+          selectedMonth: '2027-01',
+          savingsGoals: [
+            { id: 'sg_1', name: 'Emergency Fund', current: 8500, target: 15000 },
+            { id: 'sg_2', name: 'Homestead Fund', current: 1800, target: 5000 },
+            { id: 'sg_3', name: 'Family Travel 2027', current: 1200, target: 4000 }
+          ],
+          months: {
+            '2027-01': {
+              income: 7500,
+              categories: [
+                { id: 'cat_tithing', name: 'Tithing', budgeted: 750, color: '#1C5D4A' },
+                { id: 'cat_savings', name: 'Savings Goals', budgeted: 1000, color: '#1E658C' },
+                { id: 'cat_home', name: 'Housing & Home', budgeted: 2200, color: '#C24D2C' },
+                { id: 'cat_groceries', name: 'Groceries', budgeted: 950, color: '#C4821A' },
+                { id: 'cat_kids', name: 'Kids & Activities', budgeted: 450, color: '#A9434F' },
+                { id: 'cat_auto', name: 'Auto & Gas', budgeted: 350, color: '#147A82' },
+                { id: 'cat_homestead', name: 'Homesteading', budgeted: 200, color: '#266B4E' },
+                { id: 'cat_personal', name: 'Personal & Giving', budgeted: 400, color: '#7A3554' }
+              ],
+              transactions: [
+                { id: 'tx_1', date: '2027-01-03', categoryId: 'cat_tithing', description: 'Monthly Tithing', amount: 750 },
+                { id: 'tx_2', date: '2027-01-04', categoryId: 'cat_savings', description: 'Auto-transfer to Savings', amount: 1000 },
+                { id: 'tx_3', date: '2027-01-05', categoryId: 'cat_groceries', description: 'Weekly Family Groceries', amount: 265 }
+              ]
+            }
+          }
+        }
+      };
+    }
+
+    const DEFAULT_VISION_CARDS = [
+      { id: 'vc_1', type: 'quote', pillar: 'Health', title: 'Strong & Resilient', text: 'Six days a week of intentional movement—building endurance, strength, and vibrant energy.', bg: '#C24D2C' },
+      { id: 'vc_2', type: 'quote', pillar: 'Homesteading', title: 'Rooted at Home', text: 'Lush garden beds, fresh herbs, seasonal rhythms, and a nourishing home sanctuary.', bg: '#266B4E' },
+      { id: 'vc_3', type: 'quote', pillar: 'Faith', title: 'Sunday Stillness', text: 'Anchored in faith, gratitude, and quiet confidence every single week of 2027.', bg: '#7A3554' },
+      { id: 'vc_4', type: 'quote', pillar: 'Career', title: 'Purposeful Leadership', text: 'Focused 8–4 workdays that create real impact and open doors for career growth.', bg: '#1E658C' },
+      { id: 'vc_5', type: 'quote', pillar: 'Finances', title: 'Generous & Free', text: 'Faithful tithing, steady savings, and peaceful stewardship over every dollar.', bg: '#1C5D4A' },
+      { id: 'vc_6', type: 'quote', pillar: 'Motherhood', title: 'Present in the Evenings', text: 'Showing up with warmth at every practice, school drop-off, and bedtime story.', bg: '#A9434F' }
+    ];
+
+    const JOURNAL_PROMPTS = [
+      { category: 'Daily Check-In', text: 'What is the single most important thing I want to feel proud of by tonight?' },
+      { category: 'Faith & Sunday Reflection', text: 'Where did I sense peace, grace, or answered prayer this week?' },
+      { category: 'Gratitude', text: 'List three ordinary moments from today that I never want to take for granted.' },
+      { category: 'Motherhood', text: 'What made my kids smile recently, and how can I be fully present with them this week?' },
+      { category: 'Career & Business Clarity', text: 'Which high-leverage action will move my career or business forward the most this week?' },
+      { category: 'Homesteading & Growth', text: 'What seasonal home project or skill am I most excited to cultivate next?' }
+    ];
+
+    // =========================================================================
+    // 4. STATE, LOCAL BACKUP & REAL-TIME FIRESTORE SYNC
+    // =========================================================================
+    let currentUser = null;
+    let state = createDefaultState();
+    let journalEntries = [
+      {
+        id: 'je_welcome',
+        date: '2027-01-01',
+        mode: 'Guided',
+        prompt: 'What is the single most important thing I want to feel proud of by tonight?',
+        title: 'Stepping into 2027 with Boldness & Peace',
+        content: 'Excited to build steady rhythms across work, workouts, motherhood, faith, and homesteading this year.',
+        mood: 'Energized',
+        pillar: 'Personal Growth',
+        createdAt: Date.now()
+      }
+    ];
+    let visionCards = [...DEFAULT_VISION_CARDS];
+
+    // Hydrate from localStorage immediately for instant offline readiness
+    try {
+      const savedLocal = localStorage.getItem(LOCAL_STORAGE_KEY);
+      if (savedLocal) {
+        const parsed = JSON.parse(savedLocal);
+        if (parsed.state) state = { ...createDefaultState(), ...parsed.state };
+        if (Array.isArray(parsed.journalEntries)) journalEntries = parsed.journalEntries;
+        if (Array.isArray(parsed.visionCards)) visionCards = parsed.visionCards;
+      }
+    } catch (e) {}
+
+    let activeView = 'overview';
+    let authMode = 'signin';
+    let unsubMain = null, unsubJournal = null, unsubVision = null;
+    let saveTimer = null, countdownInterval = null, clockInterval = null;
+    let doughnutChart = null, barChart = null;
+
+    let calYear = 2027, calMonth = 0, calSelectedDate = '2027-01-01', calCategoryFilter = 'All';
+    let todoFilter = 'All', deadlineFilter = 'All';
+    let journalMode = 'Guided', journalPromptIdx = 0, journalSearch = '', journalFilter = 'All';
+    let visionFilter = 'All', selectedHabitWeekOffset = 0;
+    let weatherState = { loading: false, error: null, data: null, aqi: null, lastFetched: 0 };
+
+    function setSyncStatus(status) {
+      const cfg = {
+        synced: { dot: 'bg-[#4ADE80] ring-2 ring-[#4ADE80]/30', text: 'Cloud Synced' },
+        saving: { dot: 'bg-amberGold animate-pulse', text: 'Saving...' },
+        offline: { dot: 'bg-amberGold', text: 'Device Saved' }
+      }[status] || { dot: 'bg-[#4ADE80]', text: 'Synced' };
+
+      ['desktop-sync-dot', 'mobile-sync-dot'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.className = `w-2 h-2 rounded-full ${cfg.dot}`;
+      });
+      ['desktop-sync-text', 'mobile-sync-text'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = cfg.text;
+      });
+    }
+
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const bg = type === 'error' ? 'bg-russetBerry text-white' : type === 'success' ? 'bg-forestSage text-white' : 'bg-[#102C36] text-[#FAF4EC]';
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-2xl shadow-xl text-xs font-bold ${bg} animate-fade-in border border-white/15`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    function saveLocalBackup() {
+      try {
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify({ state, journalEntries, visionCards }));
+      } catch (e) {}
+    }
+
+    function persistState() {
+      updateAppTitles();
+      saveLocalBackup();
+      if (!firebaseReady || !currentUser) {
+        setSyncStatus('offline');
+        return;
+      }
+      setSyncStatus('saving');
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(async () => {
+        if (!currentUser) return;
+        try {
+          const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'sanctuary_state', 'main');
+          await setDoc(ref, { payload: JSON.stringify(state), updatedAt: Date.now() }, { merge: true });
+          setSyncStatus('synced');
+        } catch (err) {
+          setSyncStatus('offline');
+        }
+      }, 350);
+    }
+
+    function startRealtimeSync(user) {
+      stopRealtimeSync();
+      if (!firebaseReady || !user) return;
+
+      const mainRef = doc(db, 'artifacts', appId, 'users', user.uid, 'sanctuary_state', 'main');
+      unsubMain = onSnapshot(mainRef, (snap) => {
+        if (snap.exists() && snap.data().payload) {
+          try {
+            state = { ...createDefaultState(), ...JSON.parse(snap.data().payload) };
+            saveLocalBackup();
+            updateAppTitles();
+            renderCurrentView();
+            setSyncStatus('synced');
+          } catch (e) {}
+        } else {
+          persistState();
+        }
+      }, () => setSyncStatus('offline'));
+
+      const journalCol = collection(db, 'artifacts', appId, 'users', user.uid, 'journal_entries');
+      unsubJournal = onSnapshot(journalCol, (snap) => {
+        if (!snap.empty) {
+          journalEntries = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          saveLocalBackup();
+          if (activeView === 'journal') renderCurrentView();
+        }
+      }, () => {});
+
+      const visionCol = collection(db, 'artifacts', appId, 'users', user.uid, 'vision_cards');
+      unsubVision = onSnapshot(visionCol, (snap) => {
+        if (!snap.empty) {
+          visionCards = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          saveLocalBackup();
+          if (activeView === 'vision') renderCurrentView();
+        }
+      }, () => {});
+    }
+
+    function stopRealtimeSync() {
+      if (unsubMain) { unsubMain(); unsubMain = null; }
+      if (unsubJournal) { unsubJournal(); unsubJournal = null; }
+      if (unsubVision) { unsubVision(); unsubVision = null; }
+    }
+
+    // =========================================================================
+    // 5. AUTHENTICATION HANDLERS
+    // =========================================================================
+    window.openAuthScreen = () => document.getElementById('auth-screen').classList.remove('hidden');
+    window.closeAuthScreen = () => document.getElementById('auth-screen').classList.add('hidden');
+
+    window.setAuthMode = function(mode) {
+      authMode = mode;
+      const btnIn = document.getElementById('auth-tab-signin');
+      const btnUp = document.getElementById('auth-tab-signup');
+      const submit = document.getElementById('auth-submit-btn');
+      if (mode === 'signin') {
+        btnIn.className = 'py-2 text-xs font-bold rounded-lg bg-cerulean text-white shadow-sm transition';
+        btnUp.className = 'py-2 text-xs font-bold rounded-lg text-inkMuted hover:text-ink transition';
+        submit.textContent = 'Sign In to Sanctuary';
+      } else {
+        btnUp.className = 'py-2 text-xs font-bold rounded-lg bg-cerulean text-white shadow-sm transition';
+        btnIn.className = 'py-2 text-xs font-bold rounded-lg text-inkMuted hover:text-ink transition';
+        submit.textContent = 'Create Private Account';
+      }
+      document.getElementById('auth-error').classList.add('hidden');
+      document.getElementById('auth-success').classList.add('hidden');
+    };
+
+    window.handleAuthSubmit = async function(e) {
+      e.preventDefault();
+      const email = document.getElementById('auth-email').value.trim();
+      const password = document.getElementById('auth-password').value;
+      const errEl = document.getElementById('auth-error');
+      errEl.classList.add('hidden');
+      if (!firebaseReady) {
+        closeAuthScreen();
+        showToast('Saved locally on this device', 'info');
+        return;
+      }
+      try {
+        if (authMode === 'signin') {
+          await signInWithEmailAndPassword(auth, email, password);
+          showToast('Signed in — syncing your 2027 Sanctuary!', 'success');
+        } else {
+          await createUserWithEmailAndPassword(auth, email, password);
+          showToast('Account created — welcome to 2027 Sanctuary!', 'success');
+        }
+        closeAuthScreen();
+      } catch (err) {
+        errEl.textContent = err.message.replace('Firebase: ', '');
+        errEl.classList.remove('hidden');
+      }
+    };
+
+    window.handlePasswordReset = async function() {
+      const email = document.getElementById('auth-email').value.trim();
+      const errEl = document.getElementById('auth-error');
+      const okEl = document.getElementById('auth-success');
+      errEl.classList.add('hidden'); okEl.classList.add('hidden');
+      if (!email) { errEl.textContent = 'Enter your email address first.'; errEl.classList.remove('hidden'); return; }
+      if (!firebaseReady) return;
+      try {
+        await sendPasswordResetEmail(auth, email);
+        okEl.textContent = 'Password reset link sent to your email!';
+        okEl.classList.remove('hidden');
+      } catch (err) {
+        errEl.textContent = err.message.replace('Firebase: ', '');
+        errEl.classList.remove('hidden');
+      }
+    };
+
+    window.handleGuestSignIn = async function() {
+      closeAuthScreen();
+      if (firebaseReady && auth && !currentUser) {
+        try { await signInAnonymously(auth); } catch (e) {}
+      }
+      showToast('Active in private session');
+    };
+
+    window.handleSignOut = async function() {
+      if (firebaseReady && auth) {
+        stopRealtimeSync();
+        await signOut(auth);
+        showToast('Signed out');
+        renderCurrentView();
+      }
+    };
+
+    async function initAuth() {
+      if (!firebaseReady) { setSyncStatus('offline'); return; }
+      try {
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+      } catch (e) {}
+
+      onAuthStateChanged(auth, (user) => {
+        currentUser = user;
+        const label = document.getElementById('sidebar-user-label');
+        if (user) {
+          if (label) label.textContent = user.email || 'Cloud Sync Active';
+          startRealtimeSync(user);
+        } else {
+          if (label) label.textContent = 'Private Login / Sync';
+          stopRealtimeSync();
+          setSyncStatus('offline');
+        }
+      });
+    }
+
+    // =========================================================================
+    // 6. NAVIGATION, THEMES & MODALS
+    // =========================================================================
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.settings.theme || 'coastal');
+    }
+
+    function updateAppTitles() {
+      applyTheme();
+      const t = state.settings.title || '2027 Sanctuary';
+      document.title = `${t} — Personal Life Dashboard`;
+      const d = document.getElementById('sidebar-app-title');
+      const m = document.getElementById('mobile-app-title');
+      if (d) d.textContent = t;
+      if (m) m.textContent = t;
+    }
+
+    function renderNavigation() {
+      const html = NAV_GROUPS.map(g => `
+        <div>
+          <p class="px-3 text-[10px] font-extrabold uppercase tracking-widest text-amberGold mb-1.5">${g.label}</p>
+          <div class="space-y-1">
+            ${g.items.map(item => {
+              const active = activeView === item.id;
+              return `
+                <button onclick="switchView('${item.id}'); closeMobileSheet();"
+                  class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold transition ${active ? 'nav-active-pill shadow-md' : 'text-[#EADFD2] hover:bg-white/10 hover:text-white'}">
+                  <span class="flex items-center gap-2.5 truncate">
+                    <span class="text-base">${item.icon}</span>
+                    <span class="truncate">${item.label}</span>
+                  </span>
+                  ${item.badge ? `<span class="text-[10px] px-2 py-0.5 rounded-full font-bold ${active ? 'bg-white/25 text-white' : 'bg-white/10 text-amberGold'}">${item.badge}</span>` : ''}
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('desktop-nav').innerHTML = html;
+      document.getElementById('mobile-sheet-nav').innerHTML = html;
+
+      document.querySelectorAll('.mobile-tab').forEach(btn => {
+        const isAct = btn.dataset.mobileTab === activeView;
+        btn.className = `mobile-tab flex flex-col items-center justify-center gap-0.5 ${isAct ? 'text-amberGold font-bold' : 'text-white/75'}`;
+      });
+    }
+
+    window.switchView = function(viewId) {
+      activeView = viewId;
+      const flat = NAV_GROUPS.flatMap(g => g.items);
+      const found = flat.find(i => i.id === viewId);
+      const sub = document.getElementById('mobile-view-subtitle');
+      if (sub && found) sub.textContent = found.label;
+      renderNavigation();
+      renderCurrentView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.openMobileSheet = () => document.getElementById('mobile-sheet').classList.remove('hidden');
+    window.closeMobileSheet = () => document.getElementById('mobile-sheet').classList.add('hidden');
+    window.openModal = (title, bodyHtml) => {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').innerHTML = bodyHtml;
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+    };
+    window.closeModal = () => document.getElementById('modal-backdrop').classList.add('hidden');
+
+    window.cycleThemeQuick = function() {
+      const order = ['coastal', 'botanical', 'midnight'];
+      const cur = state.settings.theme || 'coastal';
+      state.settings.theme = order[(order.indexOf(cur) + 1) % order.length];
+      persistState();
+      renderCurrentView();
+      const names = { coastal: 'Coastal Terracotta & Deep Blue', botanical: 'Botanical Emerald & Saffron', midnight: 'Midnight Slate & Spiced Orchard' };
+      showToast(`Theme: ${names[state.settings.theme]}`, 'success');
+    };
+
+    window.openInstallModal = function() {
+      openModal('Install on iPhone & Mac', `
+        <div class="space-y-4 text-sm">
+          <div class="p-4 rounded-2xl tint-blue border-2 border-cerulean/30">
+            <h4 class="font-display font-extrabold text-cerulean mb-1.5">📱 On iPhone (Safari)</h4>
+            <ol class="list-decimal list-inside space-y-1 text-xs text-ink">
+              <li>Open <strong>2027 Sanctuary</strong> in Safari.</li>
+              <li>Tap the <strong>Share</strong> icon at the bottom.</li>
+              <li>Tap <strong>Add to Home Screen</strong>, then <strong>Add</strong>.</li>
+            </ol>
+          </div>
+          <div class="p-4 rounded-2xl tint-sage border-2 border-forestSage/30">
+            <h4 class="font-display font-extrabold text-forestSage mb-1.5">💻 On MacBook (Safari)</h4>
+            <ol class="list-decimal list-inside space-y-1 text-xs text-ink">
+              <li>Open <strong>2027 Sanctuary</strong> in Safari (macOS Sonoma+).</li>
+              <li>Click <strong>File &rarr; Add to Dock...</strong></li>
+              <li>Click <strong>Add</strong> to launch it as a standalone Mac app.</li>
+            </ol>
+          </div>
+        </div>
+      `);
+    };
+
+    // =========================================================================
+    // 7. HELPERS
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+    function daysUntil(dateStr) {
+      return Math.ceil((new Date(dateStr + 'T23:59:59') - new Date()) / 86400000);
+    }
+    function formatCurrency(num) {
+      return '$' + Number(num || 0).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+    }
+    function getWeekDates(offsetWeeks = 0) {
+      const now = new Date();
+      const start = new Date(now);
+      start.setDate(now.getDate() - now.getDay() + offsetWeeks * 7);
+      return Array.from({ length: 7 }, (_, i) => {
+        const d = new Date(start);
+        d.setDate(start.getDate() + i);
+        return {
+          iso: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`,
+          label: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()],
+          num: d.getDate()
+        };
+      });
+    }
+
+    // =========================================================================
+    // 8. VIEW DISPATCHER
+    // =========================================================================
+    function renderCurrentView() {
+      clearInterval(countdownInterval);
+      clearInterval(clockInterval);
+      const main = document.getElementById('main-content');
+      if (!main) return;
+      const views = {
+        overview: renderOverview,
+        career: renderCareer,
+        business: renderBusiness,
+        health: renderHealth,
+        homeGrowth: renderHomeGrowth,
+        faith: renderFaith,
+        finances: renderFinances,
+        motherhood: renderMotherhood,
+        calendar: renderCalendar,
+        habits: renderHabits,
+        deadlines: renderDeadlines,
+        journal: renderJournal,
+        vision: renderVision,
+        settings: renderSettings
+      };
+      (views[activeView] || renderOverview)(main);
+    }
+
+    // =========================================================================
+    // 9. OVERVIEW COMMAND CENTER (HERO + 3 QUICK ACTIONS + 5 RINGS + COUNTDOWNS)
+    // =========================================================================
+    function getWeatherDescription(code) {
+      const map = {
+        0: ['Clear Sky', '☀️'], 1: ['Mainly Clear', '🌤️'], 2: ['Partly Cloudy', '⛅'], 3: ['Overcast', '☁️'],
+        45: ['Foggy', '🌫️'], 48: ['Rime Fog', '🌫️'], 51: ['Light Drizzle', '🌦️'], 61: ['Light Rain', '🌧️'],
+        63: ['Moderate Rain', '🌧️'], 71: ['Light Snow', '🌨️'], 73: ['Snow', '❄️'], 80: ['Showers', '🌦️'], 95: ['Storm', '⛈️']
+      };
+      return map[code] || ['Clear', '🌤️'];
+    }
+
+    function getAqiBadge(aqi) {
+      if (aqi == null) return { label: 'N/A', cls: 'bg-white/20 text-white' };
+      if (aqi <= 50) return { label: 'Good', cls: 'bg-[#266B4E] text-white' };
+      if (aqi <= 100) return { label: 'Moderate', cls: 'bg-[#C4821A] text-white' };
+      if (aqi <= 150) return { label: 'Sensitive', cls: 'bg-[#C24D2C] text-white' };
+      return { label: 'Unhealthy', cls: 'bg-[#A9434F] text-white' };
+    }
+
+    async function fetchLiveWeather(force = false) {
+      if (!force && weatherState.data && Date.now() - weatherState.lastFetched < 600000) return;
+      const loc = state.settings.weatherLocation || { name: 'Kaysville, UT', lat: 41.0352, lon: -111.9385 };
+      weatherState.loading = true;
+      weatherState.error = null;
+      if (activeView === 'overview') renderWeatherWidget();
+      try {
+        const wUrl = `https://api.open-meteo.com/v1/forecast?latitude=${loc.lat}&longitude=${loc.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto&forecast_days=3`;
+        const aUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${loc.lat}&longitude=${loc.lon}&current=us_aqi,pm2_5,ozone&timezone=auto`;
+        const [wRes, aRes] = await Promise.all([fetch(wUrl), fetch(aUrl)]);
+        if (!wRes.ok || !aRes.ok) throw new Error('Weather unavailable');
+        weatherState.data = await wRes.json();
+        weatherState.aqi = await aRes.json();
+        weatherState.lastFetched = Date.now();
+      } catch (err) {
+        weatherState.error = 'Unable to load live weather.';
+      } finally {
+        weatherState.loading = false;
+        if (activeView === 'overview') renderWeatherWidget();
+      }
+    }
+    window.fetchLiveWeather = fetchLiveWeather;
+
+    window.searchWeatherCity = async function(e) {
+      e.preventDefault();
+      const q = document.getElementById('weather-city-input')?.value.trim();
+      if (!q) return;
+      try {
+        const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=1&language=en&format=json`);
+        const json = await res.json();
+        if (!json.results?.length) { showToast('City not found', 'error'); return; }
+        const r = json.results[0];
+        state.settings.weatherLocation = { name: `${r.name}${r.admin1 ? ', ' + r.admin1 : ''}`, lat: r.latitude, lon: r.longitude };
+        persistState(); fetchLiveWeather(true);
+        showToast(`Weather set to ${state.settings.weatherLocation.name}`, 'success');
+      } catch (e) { showToast('City search failed', 'error'); }
+    };
+
+    window.useMyLocationWeather = function() {
+      if (!navigator.geolocation) { showToast('Geolocation not supported', 'error'); return; }
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          state.settings.weatherLocation = { name: 'Current Location', lat: Number(pos.coords.latitude.toFixed(4)), lon: Number(pos.coords.longitude.toFixed(4)) };
+          persistState(); fetchLiveWeather(true);
+        },
+        () => showToast('Location permission denied', 'error')
+      );
+    };
+
+    function renderWeatherWidget() {
+      const el = document.getElementById('weather-widget-card');
+      if (!el) return;
+      const loc = state.settings.weatherLocation || { name: 'Kaysville, UT' };
+
+      if (weatherState.loading) {
+        el.innerHTML = `<div class="p-8 text-center text-xs font-semibold text-white/90">Loading live weather &amp; US AQI for ${escapeHtml(loc.name)}...</div>`;
+        return;
+      }
+      if (weatherState.error || !weatherState.data) {
+        el.innerHTML = `
+          <div class="p-6 text-center space-y-3 text-white">
+            <p class="text-xs font-semibold">${weatherState.error || 'Weather ready'}</p>
+            <button onclick="fetchLiveWeather(true)" class="px-4 py-2 rounded-xl bg-amberGold text-[#102C36] text-xs font-bold">Load Live Weather</button>
+          </div>
+        `;
+        return;
+      }
+
+      const cur = weatherState.data.current;
+      const daily = weatherState.data.daily;
+      const aqiCur = weatherState.aqi?.current || {};
+      const [condText, condIcon] = getWeatherDescription(cur.weather_code);
+      const aqiBadge = getAqiBadge(aqiCur.us_aqi);
+
+      el.innerHTML = `
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="min-w-0">
+            <span class="text-[10px] font-extrabold uppercase tracking-widest text-amberGold">Live Weather &amp; AQI</span>
+            <h4 class="font-display font-extrabold text-base text-white truncate">${escapeHtml(loc.name)}</h4>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="useMyLocationWeather()" title="Use My Location" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 text-xs flex items-center justify-center">📍</button>
+            <button onclick="fetchLiveWeather(true)" title="Refresh" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 text-xs flex items-center justify-center text-white font-bold">↻</button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 mb-3.5">
+          <div class="flex items-center gap-3">
+            <span class="text-4xl drop-shadow">${condIcon}</span>
+            <div>
+              <div class="font-display font-extrabold text-4xl text-white leading-none">${Math.round(cur.temperature_2m)}°F</div>
+              <div class="text-xs text-white/85 font-medium mt-1">${condText} · Feels ${Math.round(cur.apparent_temperature)}°</div>
+            </div>
+          </div>
+          <div class="text-right text-xs text-white/90">
+            <div>H: <strong class="text-amberGold">${Math.round(daily.temperature_2m_max[0])}°</strong> L: <strong>${Math.round(daily.temperature_2m_min[0])}°</strong></div>
+            <div class="mt-0.5 text-[11px]">💧 ${cur.relative_humidity_2m}% · 💨 ${Math.round(cur.wind_speed_10m)} mph</div>
+          </div>
+        </div>
+
+        <!-- Bold Color-Coded US AQI Pill -->
+        <div class="p-3 rounded-2xl bg-black/25 border border-white/15 flex items-center justify-between gap-2 mb-3.5">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-white/75">US Air Quality</span>
+            <div class="flex items-center gap-2 mt-0.5">
+              <span class="font-display font-extrabold text-base text-white">${aqiCur.us_aqi ?? '--'}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${aqiBadge.cls}">${aqiBadge.label}</span>
+            </div>
+          </div>
+          <div class="text-right text-[11px] text-white/85">
+            <div>PM2.5: <strong>${aqiCur.pm2_5 != null ? aqiCur.pm2_5.toFixed(1) : '--'}</strong></div>
+            <div>O₃: <strong>${aqiCur.ozone != null ? Math.round(aqiCur.ozone) : '--'}</strong></div>
+          </div>
+        </div>
+
+        <!-- 3-Day Mini Forecast -->
+        <div class="grid grid-cols-3 gap-2 text-center mb-3.5">
+          ${daily.time.slice(0, 3).map((dt, idx) => {
+            const [, ic] = getWeatherDescription(daily.weather_code[idx]);
+            const dayName = idx === 0 ? 'Today' : new Date(dt + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short' });
+            return `
+              <div class="p-2 rounded-xl bg-white/12 border border-white/10 text-[11px] text-white">
+                <div class="font-bold">${dayName}</div>
+                <div class="text-base my-0.5">${ic}</div>
+                <div class="font-semibold text-white/90">${Math.round(daily.temperature_2m_max[idx])}° / ${Math.round(daily.temperature_2m_min[idx])}°</div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <form onsubmit="searchWeatherCity(event)" class="flex gap-1.5">
+          <input id="weather-city-input" placeholder="Search city..." class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white/15 border border-white/25 text-white placeholder:text-white/70 text-xs focus:outline-none focus:bg-white/25" />
+          <button type="submit" class="px-3.5 py-2 rounded-xl bg-amberGold text-[#102C36] text-xs font-extrabold">Go</button>
+        </form>
+      `;
+    }
+
+    function getTodayScheduleBlocks() {
+      const today = todayISO();
+      const dow = new Date().getDay();
+      const slot = state.settings.workoutSlot || 'PM';
+      const blocks = [];
+
+      if (dow === 0) {
+        blocks.push({ id: `r_${today}_church`, time: '9:00 AM', title: 'Church & Worship (2 hrs)', tag: 'Faith', pill: 'bg-velvetPlum text-white' });
+        blocks.push({ id: `r_${today}_reset`, time: '2:00 PM', title: 'Weekly Faith Study & Reset', tag: 'Weekly', pill: 'bg-ochre text-white' });
+      } else {
+        if (slot === 'AM') blocks.push({ id: `r_${today}_wk`, time: '5:30 AM', title: '1–3 Hr Workout (AM)', tag: 'Health', pill: 'bg-terracotta text-white' });
+        if (dow >= 1 && dow <= 5) {
+          blocks.push({ id: `r_${today}_school`, time: '7:15 AM', title: 'Kids to School Drop-Off', tag: 'Motherhood', pill: 'bg-russetBerry text-white' });
+          blocks.push({ id: `r_${today}_work`, time: '8:00 AM', title: 'Work Block (8:00 AM – 4:00 PM)', tag: 'Career', pill: 'bg-cerulean text-white' });
+          blocks.push({ id: `r_${today}_kids`, time: '5:30 PM', title: "Kids' Evening Activities", tag: 'Motherhood', pill: 'bg-russetBerry text-white' });
+        } else {
+          blocks.push({ id: `r_${today}_sat`, time: '10:00 AM', title: 'Saturday Family & Homestead', tag: 'Home', pill: 'bg-forestSage text-white' });
+        }
+        if (slot === 'PM') blocks.push({ id: `r_${today}_wk`, time: '6:30 PM', title: '1–3 Hr Workout (PM)', tag: 'Health', pill: 'bg-terracotta text-white' });
+      }
+
+      (state.customScheduleBlocks || []).filter(b => b.date === today).forEach(b => {
+        blocks.push({ id: b.id, time: b.time, title: b.title, tag: 'Custom', pill: 'bg-aquaTeal text-white', custom: true });
+      });
+
+      // Surface calendar events (including imported Apple iCal .ics events) scheduled for today
+      (state.calendarEvents || []).forEach(ev => {
+        if (ev.date !== today) return;
+        const isImported = ev.source === 'ics' || ev.category === 'Imported iCal';
+        if (isImported && state.settings.showImportedInToday === false) return;
+        if (isImported && (!ev.time || ev.time === 'All Day')) return;
+        blocks.push({
+          id: `cal_${ev.id}`,
+          time: ev.time || 'All Day',
+          title: ev.title,
+          tag: isImported ? 'iCal' : (ev.category || 'Event'),
+          pill: isImported ? 'bg-indigoSlate text-white' : 'bg-cerulean text-white'
+        });
+      });
+
+      return blocks;
+    }
+
+    window.toggleScheduleCheck = (id) => { state.scheduleChecks[id] = !state.scheduleChecks[id]; persistState(); renderCurrentView(); };
+    window.addQuickScheduleBlock = (e) => {
+      e.preventDefault();
+      const time = document.getElementById('qs-time').value.trim() || '12:00 PM';
+      const title = document.getElementById('qs-title').value.trim();
+      if (!title) return;
+      state.customScheduleBlocks.push({ id: uidGen(), date: todayISO(), time, title });
+      persistState(); renderCurrentView(); showToast('Added to Today’s Schedule', 'success');
+    };
+    window.deleteCustomScheduleBlock = (id) => {
+      state.customScheduleBlocks = state.customScheduleBlocks.filter(b => b.id !== id);
+      persistState(); renderCurrentView();
+    };
+    window.addQuickTodo = (e) => {
+      e.preventDefault();
+      const text = document.getElementById('td-input').value.trim();
+      if (!text) return;
+      state.todos.unshift({ id: uidGen(), text, priority: document.getElementById('td-prio').value, category: document.getElementById('td-cat').value, done: false });
+      persistState(); renderCurrentView();
+    };
+    window.toggleTodo = (id) => { const t = state.todos.find(x => x.id === id); if (t) { t.done = !t.done; persistState(); renderCurrentView(); } };
+    window.deleteTodo = (id) => { state.todos = state.todos.filter(x => x.id !== id); persistState(); renderCurrentView(); };
+
+    function renderOverview(container) {
+      const today = todayISO();
+      const waterToday = state.health.waterByDate[today] || 0;
+      const waterGoal = state.settings.waterGoalOz || 100;
+      const slot = state.settings.workoutSlot || 'PM';
+      const scheduleBlocks = getTodayScheduleBlocks();
+      const todos = state.todos.filter(t => todoFilter === 'Active' ? !t.done : todoFilter === 'Completed' ? t.done : true);
+      const hour = new Date().getHours();
+      const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+
+      container.innerHTML = `
+        <div class="space-y-6 animate-fade-in">
+          <!-- FULL-BLEED RICH HERO BANNER -->
+          <section class="hero-surface rounded-3xl p-6 sm:p-7 text-white shadow-xl relative overflow-hidden">
+            <div class="absolute -right-10 -bottom-10 w-56 h-56 rounded-full bg-amberGold/25 blur-2xl pointer-events-none"></div>
+            <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                  <span class="px-3 py-1 rounded-full bg-amberGold text-[#102C36] text-[11px] font-extrabold uppercase tracking-wider">2027 Command Center</span>
+                  <span id="live-clock-pill" class="px-3 py-1 rounded-full bg-white/15 text-white text-[11px] font-bold"></span>
+                </div>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight">${greeting}, welcome to ${escapeHtml(state.settings.title)}</h2>
+                <p class="text-xs sm:text-sm text-white/90 mt-1 font-medium">
+                  ${new Date().getDay() === 0 ? 'Sunday 2-hr Church (9–11 AM) & Weekly Faith Reset' : `Mon–Fri 8–4 Work · School Drop-Off · ${slot} Workout (${slot === 'AM' ? '5:30 AM' : '6:30 PM'})`}
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button onclick="quickAddWater(8)" class="px-4 py-2.5 rounded-xl bg-aquaTeal hover:bg-[#19929B] border border-white/25 text-xs font-extrabold text-white shadow-md transition">
+                  💧 +8 oz Water (${waterToday}/${waterGoal})
+                </button>
+                <button onclick="cycleThemeQuick()" class="px-4 py-2.5 rounded-xl bg-amberGold hover:bg-[#F2B84B] text-[#102C36] text-xs font-extrabold shadow-md transition">
+                  🎨 Switch Theme
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- PROMINENT 3-CARD QUICK ACTIONS PANEL -->
+          <section class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <!-- 1. Today's Schedule (Deep Terracotta Header) -->
+            <div class="rich-card rounded-3xl overflow-hidden flex flex-col justify-between">
+              <div>
+                <div class="bg-gradient-to-r from-terracotta to-coralClay px-5 py-3.5 text-white flex items-center justify-between gap-2">
+                  <div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-widest text-white/85">Quick Action</span>
+                    <h3 class="font-display font-extrabold text-base">Today's Schedule</h3>
+                  </div>
+                  <button onclick="toggleWorkoutSlot()" class="px-2.5 py-1 rounded-full bg-black/25 hover:bg-black/35 text-[11px] font-extrabold text-white transition">
+                    Workout: ${slot} ⇄
+                  </button>
+                </div>
+                <div class="p-4 space-y-2 max-h-64 overflow-y-auto">
+                  ${scheduleBlocks.map(b => {
+                    const checked = !!(state.scheduleChecks && state.scheduleChecks[b.id]);
+                    return `
+                      <div class="p-2.5 rounded-xl border ${checked ? 'tint-sage border-forestSage/40' : 'bg-surfaceAlt border-borderWarm'} flex items-center justify-between gap-2">
+                        <button onclick="toggleScheduleCheck('${b.id}')" class="flex items-center gap-2.5 text-left flex-1 min-w-0">
+                          <span class="w-5 h-5 rounded-md border-2 flex items-center justify-center shrink-0 text-[11px] font-extrabold ${checked ? 'bg-forestSage border-forestSage text-white' : 'bg-surface border-terracotta/50'}">${checked ? '✓' : ''}</span>
+                          <div class="min-w-0">
+                            <p class="text-xs font-bold ${checked ? 'line-through text-inkMuted' : 'text-ink'} truncate">${escapeHtml(b.title)}</p>
+                            <div class="flex items-center gap-1.5 mt-0.5">
+                              <span class="text-[10px] font-bold text-inkMuted">${escapeHtml(b.time)}</span>
+                              <span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded-full ${b.pill}">${escapeHtml(b.tag)}</span>
+                            </div>
+                          </div>
+                        </button>
+                        ${b.custom ? `<button onclick="deleteCustomScheduleBlock('${b.id}')" class="text-xs font-bold text-inkMuted hover:text-russetBerry">✕</button>` : ''}
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+              <form onsubmit="addQuickScheduleBlock(event)" class="p-3.5 bg-surfaceAlt border-t border-borderWarm flex gap-1.5">
+                <input id="qs-time" placeholder="Time" class="w-20 px-2.5 py-2 rounded-xl bg-white border border-borderWarm text-xs font-semibold" />
+                <input id="qs-title" required placeholder="Add time block..." class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white border border-borderWarm text-xs" />
+                <button type="submit" class="px-3.5 py-2 rounded-xl bg-terracotta text-white text-xs font-extrabold">+</button>
+              </form>
+            </div>
+
+            <!-- 2. Quick To-Do List (Deep Botanical Forest Header) -->
+            <div class="rich-card rounded-3xl overflow-hidden flex flex-col justify-between">
+              <div>
+                <div class="bg-gradient-to-r from-forestSage to-oliveMoss px-5 py-3.5 text-white flex items-center justify-between gap-2">
+                  <div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-widest text-white/85">Quick Action</span>
+                    <h3 class="font-display font-extrabold text-base">Quick To-Do List</h3>
+                  </div>
+                  <div class="flex gap-1">
+                    ${['All', 'Active', 'Completed'].map(f => `
+                      <button onclick="todoFilter='${f}'; renderCurrentView()" class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold ${todoFilter === f ? 'bg-amberGold text-[#102C36]' : 'bg-black/20 text-white'}">${f}</button>
+                    `).join('')}
+                  </div>
+                </div>
+                <div class="p-4 space-y-2 max-h-64 overflow-y-auto">
+                  ${todos.length ? todos.map(t => {
+                    const pCls = t.priority === 'High' ? 'bg-russetBerry text-white' : t.priority === 'Medium' ? 'bg-ochre text-white' : 'bg-cerulean text-white';
+                    return `
+                      <div class="p-2.5 rounded-xl bg-surfaceAlt border border-borderWarm flex items-center justify-between gap-2">
+                        <button onclick="toggleTodo('${t.id}')" class="flex items-center gap-2.5 text-left flex-1 min-w-0">
+                          <span class="w-5 h-5 rounded-md border-2 flex items-center justify-center shrink-0 text-[11px] font-extrabold ${t.done ? 'bg-forestSage border-forestSage text-white' : 'bg-surface border-forestSage/50'}">${t.done ? '✓' : ''}</span>
+                          <div class="min-w-0">
+                            <p class="text-xs font-bold ${t.done ? 'line-through text-inkMuted' : 'text-ink'} truncate">${escapeHtml(t.text)}</p>
+                            <div class="flex items-center gap-1.5 mt-0.5">
+                              <span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded-full ${pCls}">${t.priority}</span>
+                              <span class="text-[10px] font-semibold text-inkMuted">${escapeHtml(t.category)}</span>
+                            </div>
+                          </div>
+                        </button>
+                        <button onclick="deleteTodo('${t.id}')" class="text-xs font-bold text-inkMuted hover:text-russetBerry">✕</button>
+                      </div>
+                    `;
+                  }).join('') : `<p class="text-xs text-inkMuted text-center py-6 font-medium">No tasks in this view.</p>`}
+                </div>
+              </div>
+              <form onsubmit="addQuickTodo(event)" class="p-3.5 bg-surfaceAlt border-t border-borderWarm space-y-2">
+                <div class="flex gap-1.5">
+                  <input id="td-input" required placeholder="Add a quick to-do..." class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white border border-borderWarm text-xs" />
+                  <button type="submit" class="px-3.5 py-2 rounded-xl bg-forestSage text-white text-xs font-extrabold">Add</button>
+                </div>
+                <div class="flex gap-1.5">
+                  <select id="td-prio" class="flex-1 px-2 py-1.5 rounded-lg bg-white border border-borderWarm text-[11px] font-semibold">
+                    <option value="High">High Priority</option><option value="Medium" selected>Medium Priority</option><option value="Low">Low Priority</option>
+                  </select>
+                  <select id="td-cat" class="flex-1 px-2 py-1.5 rounded-lg bg-white border border-borderWarm text-[11px] font-semibold">
+                    <option>Personal</option><option>Career</option><option>Business</option><option>Motherhood</option><option>Health</option><option>Home</option><option>Faith</option>
+                  </select>
+                </div>
+              </form>
+            </div>
+
+            <!-- 3. Flagship Native-Style Weather & AQI Gradient Card -->
+            <div id="weather-widget-card" class="weather-surface rounded-3xl p-5 shadow-xl flex flex-col justify-between text-white">
+              <div class="p-8 text-center text-xs font-semibold">Loading live weather &amp; US AQI...</div>
+            </div>
+          </section>
+
+          <!-- 5 LUSH TINTED CIRCULAR PROGRESS TRACKERS -->
+          <section>
+            <div class="flex items-center justify-between mb-3.5">
+              <div>
+                <h3 class="font-display font-extrabold text-xl text-ink">2027 Headline Goals</h3>
+                <p class="text-xs font-medium text-inkMuted">Synced with your workouts, hydration, career, and homestead logs</p>
+              </div>
+              <button onclick="openGoalModal()" class="px-4 py-2 rounded-xl bg-cerulean hover:bg-oceanBlue text-white text-xs font-extrabold shadow-sm transition">+ Add Goal</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+              ${state.goals.map(g => {
+                const pct = Math.min(100, Math.round((g.current / Math.max(1, g.target)) * 100));
+                const r = 40, circ = 2 * Math.PI * r, offset = circ - (pct / 100) * circ;
+                return `
+                  <div class="${g.tint || 'tint-blue'} rounded-3xl p-4 border-2 shadow-md flex flex-col items-center text-center relative" style="border-color: ${g.color}55">
+                    <button onclick="openGoalModal('${g.id}')" title="Edit Goal" class="absolute top-3 right-3 w-7 h-7 rounded-full bg-surface/80 hover:bg-surface text-ink text-xs flex items-center justify-center shadow-xs">✎</button>
+                    <div class="relative w-28 h-28 my-1">
+                      <svg class="w-28 h-28 drop-shadow-sm" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="${r}" fill="none" stroke="${g.track || 'rgba(0,0,0,0.14)'}" stroke-width="10" />
+                        <circle class="progress-ring-circle" cx="50" cy="50" r="${r}" fill="none" stroke="${g.color}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${offset}" />
+                      </svg>
+                      <div class="absolute inset-0 flex flex-col items-center justify-center">
+                        <span class="font-display font-extrabold text-xl text-ink">${pct}%</span>
+                      </div>
+                    </div>
+                    <h4 class="font-display font-extrabold text-sm text-ink mt-1 leading-snug">${escapeHtml(g.title)}</h4>
+                    <p class="text-xs font-bold text-inkMuted mt-0.5">${g.current} / ${g.target} ${escapeHtml(g.unit)}</p>
+                    <div class="flex items-center gap-2 mt-3 w-full">
+                      <button onclick="adjustGoal('${g.id}', -1)" class="flex-1 py-2 rounded-xl bg-surface hover:bg-white text-ink font-extrabold text-sm border border-borderWarm shadow-xs transition">−</button>
+                      <button onclick="adjustGoal('${g.id}', 1)" class="flex-1 py-2 rounded-xl text-white font-extrabold text-sm shadow-sm transition" style="background-color:${g.color}">+</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <!-- LIVE 2027 COUNTDOWNS STRIP -->
+          <section>
+            <div class="flex items-center justify-between mb-3.5">
+              <h3 class="font-display font-extrabold text-xl text-ink">Live 2027 Countdowns</h3>
+              <button onclick="openCountdownModal()" class="px-4 py-2 rounded-xl bg-ochre hover:bg-warmBronze text-white text-xs font-extrabold shadow-sm transition">+ Add Countdown</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              ${state.countdowns.map(cd => `
+                <div class="rich-card rounded-3xl overflow-hidden flex flex-col justify-between">
+                  <div class="px-4 py-3 text-white flex items-start justify-between gap-2" style="background-color:${cd.accent || '#1E658C'}">
+                    <div>
+                      <span class="text-[10px] font-extrabold uppercase tracking-widest bg-black/20 px-2 py-0.5 rounded-full">${escapeHtml(cd.category)}</span>
+                      <h4 class="font-display font-extrabold text-sm mt-1.5">${escapeHtml(cd.title)}</h4>
+                      <p class="text-[11px] text-white/85 font-semibold">${cd.date}</p>
+                    </div>
+                    <button onclick="openCountdownModal('${cd.id}')" class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 text-xs flex items-center justify-center">✎</button>
+                  </div>
+                  <div data-countdown-date="${cd.date}" class="countdown-ticker grid grid-cols-4 gap-1.5 p-3.5 text-center">
+                    <div class="bg-surfaceAlt rounded-xl py-2"><div class="cd-d font-display font-extrabold text-base text-ink">--</div><div class="text-[10px] font-bold text-inkMuted">Days</div></div>
+                    <div class="bg-surfaceAlt rounded-xl py-2"><div class="cd-h font-display font-extrabold text-base text-ink">--</div><div class="text-[10px] font-bold text-inkMuted">Hrs</div></div>
+                    <div class="bg-surfaceAlt rounded-xl py-2"><div class="cd-m font-display font-extrabold text-base text-ink">--</div><div class="text-[10px] font-bold text-inkMuted">Min</div></div>
+                    <div class="bg-surfaceAlt rounded-xl py-2"><div class="cd-s font-display font-extrabold text-base text-terracotta">--</div><div class="text-[10px] font-bold text-inkMuted">Sec</div></div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+
+      const updateClock = () => {
+        const el = document.getElementById('live-clock-pill');
+        if (el) el.textContent = new Date().toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+      };
+      updateClock();
+      clockInterval = setInterval(updateClock, 15000);
+      startCountdownTicker();
+      renderWeatherWidget();
+      fetchLiveWeather(false);
+    }
+
+    function startCountdownTicker() {
+      const update = () => {
+        const now = Date.now();
+        document.querySelectorAll('.countdown-ticker').forEach(el => {
+          const diff = Math.max(0, new Date(el.dataset.countdownDate + 'T00:00:00').getTime() - now);
+          el.querySelector('.cd-d').textContent = Math.floor(diff / 86400000);
+          el.querySelector('.cd-h').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+          el.querySelector('.cd-m').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+          el.querySelector('.cd-s').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+        });
+      };
+      update();
+      countdownInterval = setInterval(update, 1000);
+    }
+
+    window.toggleWorkoutSlot = () => {
+      state.settings.workoutSlot = state.settings.workoutSlot === 'PM' ? 'AM' : 'PM';
+      persistState(); renderCurrentView(); showToast(`Workout shifted to ${state.settings.workoutSlot}`);
+    };
+    window.adjustGoal = (id, delta) => {
+      const g = state.goals.find(x => x.id === id);
+      if (g) { g.current = Math.max(0, g.current + delta); persistState(); renderCurrentView(); }
+    };
+    window.openGoalModal = (id = null) => {
+      const g = id ? state.goals.find(x => x.id === id) : { title: '', current: 0, target: 100, unit: 'sessions', color: '#1E658C', tint: 'tint-blue' };
+      openModal(id ? 'Edit 2027 Goal' : 'Add 2027 Goal', `
+        <form onsubmit="saveGoal(event, '${id || ''}')" class="space-y-4">
+          <input id="g-title" required value="${escapeHtml(g.title)}" placeholder="Goal Title" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-borderWarm text-sm font-semibold" />
+          <div class="grid grid-cols-2 gap-3">
+            <input id="g-current" type="number" min="0" required value="${g.current}" placeholder="Current" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-borderWarm text-sm" />
+            <input id="g-target" type="number" min="1" required value="${g.target}" placeholder="Target" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-borderWarm text-sm" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <input id="g-unit" required value="${escapeHtml(g.unit)}" placeholder="Unit" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-borderWarm text-sm" />
+            <select id="g-color" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-borderWarm text-sm font-semibold">
+              <option value="#C24D2C|tint-terra" ${g.color === '#C24D2C' ? 'selected' : ''}>Fired Terracotta</option>
+              <option value="#1E658C|tint-blue" ${g.color === '#1E658C' ? 'selected' : ''}>Coastal Cerulean</option>
+              <option value="#147A82|tint-teal" ${g.color === '#147A82' ? 'selected' : ''}>Deep Aqua-Teal</option>
+              <option value="#266B4E|tint-sage" ${g.color === '#266B4E' ? 'selected' : ''}>Botanical Forest</option>
+              <option value="#C4821A|tint-ochre" ${g.color === '#C4821A' ? 'selected' : ''}>Burnished Ochre</option>
+            </select>
+          </div>
+          <div class="flex justify-between pt-2">
+            ${id ? `<button type="button" onclick="deleteGoal('${id}')" class="px-4 py-2 rounded-xl bg-russetBerry text-white text-xs font-bold">Delete</button>` : '<span></span>'}
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-cerulean text-white text-xs font-extrabold">Save Goal</button>
+          </div>
+        </form>
+      `);
+    };
+    window.saveGoal = (e, id) => {
+      e.preventDefault();
+      const [color, tint] = document.getElementById('g-color').value.split('|');
+      const obj = { id: id || uidGen(), title: document.getElementById('g-title').value.trim(), current: Number(document.getElementById('g-current').value), target: Number(document.getElementById('g-target').value), unit: document.getElementById('g-unit').value.trim(), color, tint, track: color + '33' };
+      if (id) { const i = state.goals.findIndex(x => x.id === id); if (i >= 0) state.goals[i] = obj; } else state.goals.push(obj);
+      persistState(); closeModal(); renderCurrentView(); showToast('Goal saved', 'success');
+    };
+    window.deleteGoal = (id) => { state.goals = state.goals.filter(x => x.id !== id); persistState(); closeModal(); renderCurrentView(); };
+
+    window.openCountdownModal = (id = null) => {
+      const cd = id ? state.countdowns.find(x => x.id === id) : { title: '', date: '2027-06-01', category: 'Personal Growth', accent: '#1E658C' };
+      openModal(id ? 'Edit Countdown' : 'Add 2027 Countdown', `
+        <form onsubmit="saveCountdown(event, '${id || ''}')" class="space-y-4">
+          <input id="cd-title" required value="${escapeHtml(cd.title)}" placeholder="Milestone Title" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-borderWarm text-sm font-semibold" />
+          <div class="grid grid-cols-2 gap-3">
+            <input id="cd-date" type="date" required value="${cd.date}" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-borderWarm text-sm" />
+            <input id="cd-cat" required value="${escapeHtml(cd.category)}" placeholder="Category" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-borderWarm text-sm" />
+          </div>
+          <div class="flex justify-between pt-2">
+            ${id ? `<button type="button" onclick="deleteCountdown('${id}')" class="px-4 py-2 rounded-xl bg-russetBerry text-white text-xs font-bold">Delete</button>` : '<span></span>'}
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-ochre text-white text-xs font-extrabold">Save Countdown</button>
+          </div>
+        </form>
+      `);
+    };
+    window.saveCountdown = (e, id) => {
+      e.preventDefault();
+      const obj = { id: id || uidGen(), title: document.getElementById('cd-title').value.trim(), date: document.getElementById('cd-date').value, category: document.getElementById('cd-cat').value.trim(), accent: '#1E658C' };
+      if (id) { const i = state.countdowns.findIndex(x => x.id === id); if (i >= 0) state.countdowns[i] = obj; } else state.countdowns.push(obj);
+      persistState(); closeModal(); renderCurrentView(); showToast('Countdown saved', 'success');
+    };
+    window.deleteCountdown = (id) => { state.countdowns = state.countdowns.filter(x => x.id !== id); persistState(); closeModal(); renderCurrentView(); };
+
+    // =========================================================================
+    // 13. PLANNING TOOLS: 2027 CALENDAR (SUN-START) + RFC 5545 iCALENDAR ENGINE
+    // =========================================================================
+    let showIcalGuide = false;
+    let pendingIcsRaw = '';
+    let pendingIcsFileName = '';
+    let icsPreviewOpts = {
+      dupMode: 'skip',        // 'skip' | 'update'
+      rangeMode: '2027',      // '2027' | 'extended' | 'all' | 'no-expand'
+      categoryMode: 'auto',   // 'auto' | specific category
+      showInToday: true
+    };
+
+    function normalizeTitleKey(str) {
+      return String(str || '').toLowerCase().replace(/[^a-z0-9]/g, '').trim();
+    }
+
+    function pad2(n) { return String(n).padStart(2, '0'); }
+
+    function formatIsoFromDate(d) {
+      return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+    }
+
+    function formatTime12Or24(d) {
+      return `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+    }
+
+    function unfoldIcsLines(raw) {
+      return String(raw || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n').replace(/\n[ \t]/g, '');
+    }
+
+    function unescapeIcsText(str) {
+      return String(str || '')
+        .replace(/\\n/gi, '\n')
+        .replace(/\\,/g, ',')
+        .replace(/\\;/g, ';')
+        .replace(/\\\\/g, '\\');
+    }
+
+    function escapeIcsText(str) {
+      return String(str || '')
+        .replace(/\\/g, '\\\\')
+        .replace(/\r?\n/g, '\\n')
+        .replace(/;/g, '\\;')
+        .replace(/,/g, '\\,');
+    }
+
+    function foldIcsLine(line) {
+      if (line.length <= 75) return line;
+      const parts = [];
+      let cur = line;
+      while (cur.length > 75) {
+        parts.push(cur.slice(0, 75));
+        cur = ' ' + cur.slice(75);
+      }
+      parts.push(cur);
+      return parts.join('\r\n');
+    }
+
+    function parseIcsDateValue(val, paramsStr = '') {
+      const clean = String(val || '').trim();
+      const isDateOnly = /VALUE=DATE\b/i.test(paramsStr) || /^\d{8}$/.test(clean);
+      if (isDateOnly) {
+        const y = parseInt(clean.slice(0, 4), 10);
+        const m = parseInt(clean.slice(4, 6), 10) - 1;
+        const day = parseInt(clean.slice(6, 8), 10);
+        const d = new Date(y, m, day, 12, 0, 0);
+        if (isNaN(d.getTime())) return null;
+        return { date: formatIsoFromDate(d), time: 'All Day', allDay: true, jsDate: d };
+      }
+      const match = clean.match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})?(Z)?$/i);
+      if (!match) return null;
+      const [, ys, ms, ds, hs, mins, secs = '00', zFlag] = match;
+      const d = zFlag
+        ? new Date(Date.UTC(+ys, +ms - 1, +ds, +hs, +mins, +secs))
+        : new Date(+ys, +ms - 1, +ds, +hs, +mins, +secs);
+      if (isNaN(d.getTime())) return null;
+      return { date: formatIsoFromDate(d), time: formatTime12Or24(d), allDay: false, jsDate: d };
+    }
+
+    function parseRRuleString(str) {
+      const out = {};
+      String(str || '').split(';').forEach(pair => {
+        const [k, v] = pair.split('=');
+        if (k && v) out[k.trim().toUpperCase()] = v.trim().toUpperCase();
+      });
+      return out;
+    }
+
+    function getWeekdayIndex(code) {
+      return { SU: 0, MO: 1, TU: 2, WE: 3, TH: 4, FR: 5, SA: 6 }[code];
+    }
+
+    function expandRRuleOccurrences(baseStart, rrule, exdateSet, winStart, winEnd, maxInstances = 400) {
+      const freq = rrule.FREQ;
+      if (!freq) return [baseStart.jsDate];
+      const interval = Math.max(1, parseInt(rrule.INTERVAL || '1', 10));
+      const countLimit = rrule.COUNT ? parseInt(rrule.COUNT, 10) : Infinity;
+      let untilDate = null;
+      if (rrule.UNTIL) {
+        const parsedUntil = parseIcsDateValue(rrule.UNTIL);
+        if (parsedUntil) untilDate = new Date(parsedUntil.jsDate.getFullYear(), parsedUntil.jsDate.getMonth(), parsedUntil.jsDate.getDate(), 23, 59, 59);
+      }
+      const hardEnd = untilDate && untilDate < winEnd ? untilDate : winEnd;
+      const results = [];
+      let totalGenerated = 0;
+
+      const pushIfValid = (dt) => {
+        if (dt < baseStart.jsDate) return true;
+        if (dt > hardEnd) return false;
+        totalGenerated++;
+        if (totalGenerated > countLimit) return false;
+        const iso = formatIsoFromDate(dt);
+        if (!exdateSet.has(iso) && dt >= winStart && dt <= winEnd) {
+          results.push(new Date(dt.getTime()));
+        }
+        return results.length < maxInstances && totalGenerated < 2000;
+      };
+
+      const h = baseStart.allDay ? 12 : baseStart.jsDate.getHours();
+      const mi = baseStart.allDay ? 0 : baseStart.jsDate.getMinutes();
+
+      if (freq === 'DAILY') {
+        let cur = new Date(baseStart.jsDate.getTime());
+        while (cur <= hardEnd && totalGenerated < countLimit && results.length < maxInstances) {
+          if (!pushIfValid(cur)) break;
+          cur = new Date(cur.getFullYear(), cur.getMonth(), cur.getDate() + interval, h, mi, 0);
+        }
+      } else if (freq === 'WEEKLY') {
+        const byDays = rrule.BYDAY
+          ? rrule.BYDAY.split(',').map(c => getWeekdayIndex(c.slice(-2))).filter(n => n !== undefined).sort((a, b) => a - b)
+          : [baseStart.jsDate.getDay()];
+        let weekSun = new Date(baseStart.jsDate.getFullYear(), baseStart.jsDate.getMonth(), baseStart.jsDate.getDate() - baseStart.jsDate.getDay(), h, mi, 0);
+        while (weekSun <= hardEnd && totalGenerated < countLimit && results.length < maxInstances) {
+          for (const wd of byDays) {
+            const cand = new Date(weekSun.getFullYear(), weekSun.getMonth(), weekSun.getDate() + wd, h, mi, 0);
+            if (cand < baseStart.jsDate) continue;
+            if (!pushIfValid(cand)) return results;
+          }
+          weekSun = new Date(weekSun.getFullYear(), weekSun.getMonth(), weekSun.getDate() + 7 * interval, h, mi, 0);
+        }
+      } else if (freq === 'MONTHLY') {
+        let y = baseStart.jsDate.getFullYear();
+        let m = baseStart.jsDate.getMonth();
+        while (new Date(y, m, 1) <= hardEnd && totalGenerated < countLimit && results.length < maxInstances) {
+          const daysInM = new Date(y, m + 1, 0).getDate();
+          const cands = [];
+          if (rrule.BYDAY) {
+            rrule.BYDAY.split(',').forEach(tok => {
+              const mTok = tok.match(/^([+-]?\d+)?([A-Z]{2})$/);
+              if (!mTok) return;
+              const ord = mTok[1] ? parseInt(mTok[1], 10) : null;
+              const wd = getWeekdayIndex(mTok[2]);
+              const matching = [];
+              for (let d = 1; d <= daysInM; d++) {
+                if (new Date(y, m, d).getDay() === wd) matching.push(d);
+              }
+              if (ord === null) matching.forEach(d => cands.push(d));
+              else if (ord > 0 && matching[ord - 1]) cands.push(matching[ord - 1]);
+              else if (ord < 0 && matching[matching.length + ord]) cands.push(matching[matching.length + ord]);
+            });
+          } else {
+            const mdays = rrule.BYMONTHDAY ? rrule.BYMONTHDAY.split(',').map(Number) : [baseStart.jsDate.getDate()];
+            mdays.forEach(d => {
+              const resolved = d < 0 ? daysInM + 1 + d : d;
+              if (resolved >= 1 && resolved <= daysInM) cands.push(resolved);
+            });
+          }
+          cands.sort((a, b) => a - b);
+          for (const d of cands) {
+            const cand = new Date(y, m, d, h, mi, 0);
+            if (!pushIfValid(cand)) return results;
+          }
+          m += interval;
+          y += Math.floor(m / 12);
+          m = m % 12;
+        }
+      } else if (freq === 'YEARLY') {
+        let y = baseStart.jsDate.getFullYear();
+        const months = rrule.BYMONTH ? rrule.BYMONTH.split(',').map(n => parseInt(n, 10) - 1) : [baseStart.jsDate.getMonth()];
+        while (y <= hardEnd.getFullYear() && totalGenerated < countLimit && results.length < maxInstances) {
+          for (const mo of months) {
+            const dNum = rrule.BYMONTHDAY ? parseInt(rrule.BYMONTHDAY.split(',')[0], 10) : baseStart.jsDate.getDate();
+            const daysInM = new Date(y, mo + 1, 0).getDate();
+            if (dNum >= 1 && dNum <= daysInM) {
+              const cand = new Date(y, mo, dNum, h, mi, 0);
+              if (!pushIfValid(cand)) return results;
+            }
+          }
+          y += interval;
+        }
+      }
+      return results;
+    }
+
+    function parseIcsContent(rawText, opts) {
+      const unfolded = unfoldIcsLines(rawText);
+      const lines = unfolded.split('\n');
+      const rawEvents = [];
+      let cur = null;
+
+      for (const line of lines) {
+        const trimmed = line.trim();
+        if (trimmed === 'BEGIN:VEVENT') { cur = { exdates: [] }; continue; }
+        if (trimmed === 'END:VEVENT') { if (cur) rawEvents.push(cur); cur = null; continue; }
+        if (!cur || !trimmed) continue;
+        const colonIdx = trimmed.indexOf(':');
+        if (colonIdx < 0) continue;
+        const left = trimmed.slice(0, colonIdx);
+        const val = trimmed.slice(colonIdx + 1);
+        const semiIdx = left.indexOf(';');
+        const prop = (semiIdx >= 0 ? left.slice(0, semiIdx) : left).toUpperCase();
+        const params = semiIdx >= 0 ? left.slice(semiIdx + 1) : '';
+
+        if (prop === 'UID') cur.uid = val.trim();
+        else if (prop === 'SUMMARY') cur.summary = unescapeIcsText(val).trim();
+        else if (prop === 'DESCRIPTION') cur.description = unescapeIcsText(val).trim();
+        else if (prop === 'LOCATION') cur.location = unescapeIcsText(val).trim();
+        else if (prop === 'CATEGORIES') cur.categories = unescapeIcsText(val).trim();
+        else if (prop === 'STATUS') cur.status = val.trim().toUpperCase();
+        else if (prop === 'RRULE') cur.rrule = val.trim();
+        else if (prop === 'DTSTART') cur.dtstart = parseIcsDateValue(val, params);
+        else if (prop === 'DTEND') cur.dtend = parseIcsDateValue(val, params);
+        else if (prop === 'RECURRENCE-ID') cur.recurrenceId = parseIcsDateValue(val, params);
+        else if (prop === 'EXDATE') {
+          val.split(',').forEach(part => {
+            const p = parseIcsDateValue(part.trim(), params);
+            if (p) cur.exdates.push(p.date);
+          });
+        }
+      }
+
+      // Track RECURRENCE-ID overrides so original recurring slots are suppressed
+      const overrideDatesByUid = {};
+      rawEvents.forEach(ev => {
+        if (ev.uid && ev.recurrenceId) {
+          overrideDatesByUid[ev.uid] = overrideDatesByUid[ev.uid] || new Set();
+          overrideDatesByUid[ev.uid].add(ev.recurrenceId.date);
+        }
+      });
+
+      const winStart = opts.rangeMode === '2027' ? new Date(2027, 0, 1, 0, 0, 0)
+        : opts.rangeMode === 'extended' ? new Date(2026, 10, 1, 0, 0, 0)
+        : new Date(1990, 0, 1, 0, 0, 0);
+      const winEnd = opts.rangeMode === '2027' ? new Date(2027, 11, 31, 23, 59, 59)
+        : opts.rangeMode === 'extended' ? new Date(2028, 2, 31, 23, 59, 59)
+        : new Date(2035, 11, 31, 23, 59, 59);
+
+      // Build existing lookup maps for 2-tier duplicate detection
+      const existingByRecKey = new Map();
+      const existingByFingerprint = new Map();
+      (state.calendarEvents || []).forEach(ev => {
+        if (ev.icsUid) existingByRecKey.set(`${ev.icsUid}::${ev.date}`, ev);
+        const fp = `${normalizeTitleKey(ev.title)}::${ev.date}::${(ev.time || 'All Day').toLowerCase()}`;
+        existingByFingerprint.set(fp, ev);
+      });
+
+      const items = [];
+      let recurringExpandedCount = 0;
+      let skippedOutsideCount = 0;
+      let duplicateCount = 0;
+
+      const inferCategory = (ev) => {
+        if (opts.categoryMode !== 'auto') return opts.categoryMode;
+        const c = (ev.categories || '').toLowerCase();
+        if (c.includes('holiday')) return 'Holiday';
+        if (c.includes('school') || c.includes('kid')) return 'Kids/School';
+        if (c.includes('work') || c.includes('business')) return 'Work/Business';
+        if (c.includes('church') || c.includes('faith')) return 'Faith';
+        if (c.includes('birthday') || c.includes('anniversary') || c.includes('celebration')) return 'Celebration';
+        return 'Imported iCal';
+      };
+
+      for (const ev of rawEvents) {
+        if (!ev.dtstart || !ev.summary) continue;
+        if (ev.status === 'CANCELLED') continue;
+
+        const exSet = new Set(ev.exdates || []);
+        if (ev.uid && !ev.recurrenceId && overrideDatesByUid[ev.uid]) {
+          overrideDatesByUid[ev.uid].forEach(d => exSet.add(d));
+        }
+
+        let dates = [];
+        let isRecurring = false;
+        if (ev.rrule && !ev.recurrenceId && opts.rangeMode !== 'no-expand') {
+          isRecurring = true;
+          const rObj = parseRRuleString(ev.rrule);
+          dates = expandRRuleOccurrences(ev.dtstart, rObj, exSet, winStart, winEnd);
+          if (dates.length === 0) { skippedOutsideCount++; continue; }
+          recurringExpandedCount += dates.length;
+        } else {
+          if (ev.dtstart.jsDate < winStart || ev.dtstart.jsDate > winEnd) {
+            skippedOutsideCount++;
+            continue;
+          }
+          dates = [ev.dtstart.jsDate];
+        }
+
+        for (const dt of dates) {
+          const iso = formatIsoFromDate(dt);
+          const timeStr = ev.dtstart.allDay ? 'All Day' : ev.dtstart.time;
+          const recKey = ev.uid ? `${ev.uid}::${iso}` : '';
+          const fp = `${normalizeTitleKey(ev.summary)}::${iso}::${timeStr.toLowerCase()}`;
+          const dupMatch = (recKey && existingByRecKey.get(recKey)) || existingByFingerprint.get(fp) || null;
+          if (dupMatch) duplicateCount++;
+
+          items.push({
+            icsUid: ev.uid || '',
+            recurrenceKey: recKey,
+            title: ev.summary,
+            date: iso,
+            time: timeStr,
+            location: ev.location || '',
+            notes: [ev.location ? `📍 ${ev.location}` : '', ev.description || ''].filter(Boolean).join('\n'),
+            category: inferCategory(ev),
+            rrule: ev.rrule || '',
+            isRecurring,
+            source: 'ics',
+            isDuplicate: !!dupMatch,
+            duplicateId: dupMatch ? dupMatch.id : null
+          });
+        }
+      }
+
+      const newReadyCount = items.filter(i => !i.isDuplicate).length;
+      return { items, newReadyCount, recurringExpandedCount, duplicateCount, skippedOutsideCount };
+    }
+
+    window.handleIcsFileInput = (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      readAndPreviewIcsFile(file);
+      e.target.value = '';
+    };
+
+    window.handleIcsDrop = (e) => {
+      e.preventDefault();
+      const file = e.dataTransfer?.files?.[0];
+      if (!file || !file.name.toLowerCase().endsWith('.ics')) {
+        showToast('Please drop a valid .ics calendar file', 'error');
+        return;
+      }
+      readAndPreviewIcsFile(file);
+    };
+
+    function readAndPreviewIcsFile(file) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const text = String(reader.result || '');
+        if (!text.includes('BEGIN:VCALENDAR') && !text.includes('BEGIN:VEVENT')) {
+          showToast('Invalid .ics file — no calendar events found.', 'error');
+          return;
+        }
+        pendingIcsRaw = text;
+        pendingIcsFileName = file.name;
+        icsPreviewOpts.showInToday = state.settings.showImportedInToday !== false;
+        renderIcsImportPreviewModal();
+      };
+      reader.onerror = () => showToast('Could not read .ics file', 'error');
+      reader.readAsText(file);
+    }
+
+    window.updateIcsPreviewOpt = (key, val) => {
+      icsPreviewOpts[key] = val;
+      renderIcsImportPreviewModal();
+    };
+
+    function renderIcsImportPreviewModal() {
+      const parsed = parseIcsContent(pendingIcsRaw, icsPreviewOpts);
+      const previewSlice = parsed.items.slice(0, 50);
+
+      openModal(`Import Apple Calendar (.ics) — ${pendingIcsFileName}`, `
+        <div class="space-y-4">
+          <!-- KPI Summary Badges -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+            <div class="p-2.5 rounded-2xl tint-sage border border-forestSage/30">
+              <div class="font-display font-extrabold text-xl text-forestSage">${parsed.newReadyCount}</div>
+              <div class="text-[10px] font-extrabold uppercase text-inkMuted">New Ready</div>
+            </div>
+            <div class="p-2.5 rounded-2xl tint-indigo border border-indigoSlate/30">
+              <div class="font-display font-extrabold text-xl text-indigoSlate">${parsed.recurringExpandedCount}</div>
+              <div class="text-[10px] font-extrabold uppercase text-inkMuted">Recurring</div>
+            </div>
+            <div class="p-2.5 rounded-2xl tint-ochre border border-ochre/30">
+              <div class="font-display font-extrabold text-xl text-warmBronze">${parsed.duplicateCount}</div>
+              <div class="text-[10px] font-extrabold uppercase text-inkMuted">Duplicates</div>
+            </div>
+            <div class="p-2.5 rounded-2xl bg-surfaceAlt border border-borderWarm">
+              <div class="font-display font-extrabold text-xl text-inkMuted">${parsed.skippedOutsideCount}</div>
+              <div class="text-[10px] font-extrabold uppercase text-inkMuted">Outside Range</div>
+            </div>
+          </div>
+
+          <!-- Import Controls -->
+          <div class="p-3.5 rounded-2xl bg-surfaceAlt border border-borderWarm space-y-2.5 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[10px] font-extrabold uppercase text-inkMuted mb-1">Duplicate Handling</label>
+                <select onchange="updateIcsPreviewOpt('dupMode', this.value)" class="w-full px-2.5 py-2 rounded-xl bg-white border border-borderWarm font-bold">
+                  <option value="skip" ${icsPreviewOpts.dupMode === 'skip' ? 'selected' : ''}>Skip duplicates (Recommended)</option>
+                  <option value="update" ${icsPreviewOpts.dupMode === 'update' ? 'selected' : ''}>Update existing matches</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-extrabold uppercase text-inkMuted mb-1">Date Range &amp; Expansion</label>
+                <select onchange="updateIcsPreviewOpt('rangeMode', this.value)" class="w-full px-2.5 py-2 rounded-xl bg-white border border-borderWarm font-bold">
+                  <option value="2027" ${icsPreviewOpts.rangeMode === '2027' ? 'selected' : ''}>2027 Calendar Year (Jan–Dec 2027)</option>
+                  <option value="extended" ${icsPreviewOpts.rangeMode === 'extended' ? 'selected' : ''}>2027 + Late 2026 / Early 2028</option>
+                  <option value="all" ${icsPreviewOpts.rangeMode === 'all' ? 'selected' : ''}>Include All Dates in File</option>
+                  <option value="no-expand" ${icsPreviewOpts.rangeMode === 'no-expand' ? 'selected' : ''}>Exact Single Dates Only (No Expansion)</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-center">
+              <div>
+                <label class="block text-[10px] font-extrabold uppercase text-inkMuted mb-1">Assign Category</label>
+                <select onchange="updateIcsPreviewOpt('categoryMode', this.value)" class="w-full px-2.5 py-2 rounded-xl bg-white border border-borderWarm font-bold">
+                  <option value="auto" ${icsPreviewOpts.categoryMode === 'auto' ? 'selected' : ''}>Auto-detect / Keep 'Imported iCal'</option>
+                  <option value="Imported iCal" ${icsPreviewOpts.categoryMode === 'Imported iCal' ? 'selected' : ''}>Imported iCal</option>
+                  <option value="Kids/School" ${icsPreviewOpts.categoryMode === 'Kids/School' ? 'selected' : ''}>Kids/School</option>
+                  <option value="Work/Business" ${icsPreviewOpts.categoryMode === 'Work/Business' ? 'selected' : ''}>Work/Business</option>
+                  <option value="Celebration" ${icsPreviewOpts.categoryMode === 'Celebration' ? 'selected' : ''}>Celebration</option>
+                  <option value="Faith" ${icsPreviewOpts.categoryMode === 'Faith' ? 'selected' : ''}>Faith</option>
+                  <option value="Personal Target" ${icsPreviewOpts.categoryMode === 'Personal Target' ? 'selected' : ''}>Personal Target</option>
+                </select>
+              </div>
+              <label class="flex items-center gap-2 pt-3 font-bold text-ink cursor-pointer">
+                <input type="checkbox" ${icsPreviewOpts.showInToday ? 'checked' : ''} onchange="updateIcsPreviewOpt('showInToday', this.checked)" class="w-4 h-4 accent-indigoSlate" />
+                <span>Show timed imported events in Today's Schedule</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Scrollable Preview List -->
+          <div class="max-h-52 overflow-y-auto space-y-1.5 pr-1">
+            ${previewSlice.length ? previewSlice.map(it => `
+              <div class="p-2.5 rounded-xl bg-surfaceAlt border border-borderWarm flex items-center justify-between gap-2 text-xs">
+                <div class="min-w-0">
+                  <p class="font-extrabold text-ink truncate">${escapeHtml(it.title)}</p>
+                  <p class="text-[11px] font-semibold text-inkMuted">${it.date} · ${escapeHtml(it.time)} · ${escapeHtml(it.category)}</p>
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                  ${it.isRecurring ? `<span class="px-2 py-0.5 rounded-full bg-indigoSlate text-white text-[9px] font-extrabold">RECURRING</span>` : ''}
+                  ${it.isDuplicate
+                    ? `<span class="px-2 py-0.5 rounded-full bg-ochre text-white text-[9px] font-extrabold">DUPLICATE</span>`
+                    : `<span class="px-2 py-0.5 rounded-full bg-forestSage text-white text-[9px] font-extrabold">NEW</span>`}
+                </div>
+              </div>
+            `).join('') : `<p class="text-xs text-inkMuted text-center py-6">No events matched the selected date range.</p>`}
+            ${parsed.items.length > 50 ? `<p class="text-[11px] text-center font-bold text-inkMuted py-1">Showing first 50 of ${parsed.items.length} detected items.</p>` : ''}
+          </div>
+
+          <div class="flex items-center justify-end gap-2 pt-2 border-t border-borderWarm">
+            <button onclick="closeModal()" class="px-4 py-2.5 rounded-xl bg-surfaceAlt text-ink text-xs font-bold">Cancel</button>
+            <button onclick="confirmIcsImport()" class="px-5 py-2.5 rounded-xl bg-indigoSlate hover:bg-indigoSlateLight text-white text-xs font-extrabold shadow">
+              Confirm &amp; Import (${icsPreviewOpts.dupMode === 'update' ? parsed.items.length : parsed.newReadyCount})
+            </button>
+          </div>
+        </div>
+      `);
+    }
+
+    window.confirmIcsImport = () => {
+      const parsed = parseIcsContent(pendingIcsRaw, icsPreviewOpts);
+      const batchId = 'batch_' + Date.now();
+      let added = 0, updated = 0;
+
+      state.settings.showImportedInToday = !!icsPreviewOpts.showInToday;
+
+      parsed.items.forEach(it => {
+        if (it.isDuplicate) {
+          if (icsPreviewOpts.dupMode === 'update' && it.duplicateId) {
+            const idx = state.calendarEvents.findIndex(e => e.id === it.duplicateId);
+            if (idx >= 0) {
+              state.calendarEvents[idx] = {
+                ...state.calendarEvents[idx],
+                title: it.title,
+                time: it.time,
+                location: it.location,
+                notes: it.notes,
+                category: it.category,
+                icsUid: it.icsUid || state.calendarEvents[idx].icsUid,
+                source: 'ics'
+              };
+              updated++;
+            }
+          }
+          return;
+        }
+        state.calendarEvents.push({
+          id: uidGen(),
+          title: it.title,
+          date: it.date,
+          time: it.time,
+          location: it.location,
+          notes: it.notes,
+          category: it.category,
+          icsUid: it.icsUid,
+          rrule: it.rrule,
+          isRecurring: it.isRecurring,
+          source: 'ics',
+          importBatchId: batchId
+        });
+        added++;
+      });
+
+      if (added > 0) {
+        state.lastIcsImportBatch = { batchId, count: added, fileName: pendingIcsFileName, importedAt: new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) };
+      }
+      persistState();
+      closeModal();
+      renderCurrentView();
+      showToast(`Imported ${added} new${updated ? `, updated ${updated}` : ''} (${parsed.duplicateCount} duplicates handled)`, 'success');
+    };
+
+    window.undoLastIcsImport = () => {
+      if (!state.lastIcsImportBatch) return;
+      const { batchId, count } = state.lastIcsImportBatch;
+      state.calendarEvents = state.calendarEvents.filter(e => e.importBatchId !== batchId);
+      state.lastIcsImportBatch = null;
+      persistState();
+      renderCurrentView();
+      showToast(`Undid last import (${count} events removed)`, 'info');
+    };
+
+    window.openManageImportedModal = () => {
+      const imported = state.calendarEvents.filter(e => e.source === 'ics');
+      openModal(`Manage Imported (.ics) Events (${imported.length})`, `
+        <div class="space-y-4">
+          <p class="text-xs text-inkMuted">You currently have <strong class="text-ink">${imported.length}</strong> events imported from Apple Calendar / .ics files.</p>
+          <div class="max-h-60 overflow-y-auto space-y-1.5">
+            ${imported.slice(0, 60).map(e => `
+              <div class="p-2.5 rounded-xl bg-surfaceAlt border border-borderWarm flex items-center justify-between gap-2 text-xs">
+                <div class="min-w-0">
+                  <p class="font-bold text-ink truncate">${escapeHtml(e.title)}</p>
+                  <p class="text-[10px] text-inkMuted">${e.date} · ${escapeHtml(e.time || 'All Day')}</p>
+                </div>
+                <button onclick="deleteCalEvent('${e.id}'); openManageImportedModal()" class="text-xs font-bold text-russetBerry">✕</button>
+              </div>
+            `).join('') || `<p class="text-xs text-inkMuted text-center py-6">No imported .ics events found.</p>`}
+          </div>
+          ${imported.length ? `
+            <button onclick="clearAllImportedIcs()" class="w-full py-2.5 rounded-xl bg-russetBerry text-white text-xs font-extrabold">Remove All Imported (.ics) Events</button>
+          ` : ''}
+        </div>
+      `);
+    };
+
+    window.clearAllImportedIcs = () => {
+      const count = state.calendarEvents.filter(e => e.source === 'ics').length;
+      state.calendarEvents = state.calendarEvents.filter(e => e.source !== 'ics');
+      state.lastIcsImportBatch = null;
+      persistState();
+      closeModal();
+      renderCurrentView();
+      showToast(`Removed ${count} imported events`, 'info');
+    };
+
+    // RFC 5545 EXPORT ENGINE
+    function buildIcsDocument(eventsList, calName = '2027 Sanctuary') {
+      const nowUtc = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+      const lines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//2027 Sanctuary//Personal Life Dashboard//EN',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH',
+        foldIcsLine(`X-WR-CALNAME:${escapeIcsText(calName)}`)
+      ];
+
+      eventsList.forEach(ev => {
+        const uid = ev.icsUid || `sanctuary-${ev.id || uidGen()}@2027sanctuary.app`;
+        const isAllDay = !ev.time || ev.time === 'All Day' || ev.time === 'Due' || ev.time === 'School';
+        const dParts = String(ev.date || '2027-01-01').split('-').map(Number);
+
+        lines.push('BEGIN:VEVENT');
+        lines.push(foldIcsLine(`UID:${uid}`));
+        lines.push(`DTSTAMP:${nowUtc}`);
+
+        if (isAllDay) {
+          const ymd = `${dParts[0]}${pad2(dParts[1])}${pad2(dParts[2])}`;
+          const nextD = new Date(dParts[0], dParts[1] - 1, dParts[2] + 1);
+          const nextYmd = `${nextD.getFullYear()}${pad2(nextD.getMonth() + 1)}${pad2(nextD.getDate())}`;
+          lines.push(`DTSTART;VALUE=DATE:${ymd}`);
+          lines.push(`DTEND;VALUE=DATE:${nextYmd}`);
+        } else {
+          const tm = String(ev.time).match(/(\d{1,2}):(\d{2})\s*(AM|PM)?/i);
+          let hh = tm ? parseInt(tm[1], 10) : 9;
+          const mm = tm ? parseInt(tm[2], 10) : 0;
+          if (tm && tm[3]) {
+            if (tm[3].toUpperCase() === 'PM' && hh < 12) hh += 12;
+            if (tm[3].toUpperCase() === 'AM' && hh === 12) hh = 0;
+          }
+          const startD = new Date(dParts[0], dParts[1] - 1, dParts[2], hh, mm, 0);
+          const endD = new Date(startD.getTime() + 60 * 60 * 1000);
+          const fmtLocal = (d) => `${d.getFullYear()}${pad2(d.getMonth() + 1)}${pad2(d.getDate())}T${pad2(d.getHours())}${pad2(d.getMinutes())}00`;
+          lines.push(`DTSTART:${fmtLocal(startD)}`);
+          lines.push(`DTEND:${fmtLocal(endD)}`);
+        }
+
+        lines.push(foldIcsLine(`SUMMARY:${escapeIcsText(ev.title)}`));
+        if (ev.notes) lines.push(foldIcsLine(`DESCRIPTION:${escapeIcsText(ev.notes)}`));
+        if (ev.location) lines.push(foldIcsLine(`LOCATION:${escapeIcsText(ev.location)}`));
+        if (ev.category) lines.push(foldIcsLine(`CATEGORIES:${escapeIcsText(ev.category)}`));
+        if (ev.repeat && ev.repeat !== 'None') {
+          const rMap = { DAILY: 'FREQ=DAILY', WEEKLY: 'FREQ=WEEKLY', BIWEEKLY: 'FREQ=WEEKLY;INTERVAL=2', MONTHLY: 'FREQ=MONTHLY', YEARLY: 'FREQ=YEARLY' };
+          let rr = rMap[ev.repeat] || '';
+          if (rr && ev.repeatUntil) rr += `;UNTIL=${ev.repeatUntil.replace(/-/g, '')}T235959Z`;
+          if (rr) lines.push(`RRULE:${rr}`);
+        }
+        lines.push('END:VEVENT');
+      });
+
+      lines.push('END:VCALENDAR');
+      return lines.join('\r\n') + '\r\n';
+    }
+
+    function downloadIcsFile(content, filename) {
+      const blob = new Blob([content], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    window.exportAllIcs = () => {
+      const combined = [
+        ...state.calendarEvents,
+        ...state.deadlines.map(d => ({ id: 'dl_' + d.id, title: `[${d.domain}] ${d.title}`, date: d.dueDate, time: 'All Day', category: 'Work/Business', notes: d.notes || '' })),
+        ...state.motherhood.assignments.map(a => ({ id: 'as_' + a.id, title: `School: ${a.title}`, date: a.dueDate, time: 'All Day', category: 'Kids/School', notes: a.subject || '' }))
+      ];
+      downloadIcsFile(buildIcsDocument(combined, '2027 Sanctuary Calendar'), '2027-Sanctuary-Calendar.ics');
+      showToast(`Exported ${combined.length} events to .ics`, 'success');
+    };
+
+    window.exportFilteredIcs = () => {
+      let list = state.calendarEvents.filter(e => calCategoryFilter === 'All' || e.category === calCategoryFilter);
+      if (calCategoryFilter === 'Work/Business') {
+        list = list.concat(state.deadlines.map(d => ({ id: 'dl_' + d.id, title: `[${d.domain}] ${d.title}`, date: d.dueDate, time: 'All Day', category: 'Work/Business', notes: d.notes || '' })));
+      } else if (calCategoryFilter === 'Kids/School') {
+        list = list.concat(state.motherhood.assignments.map(a => ({ id: 'as_' + a.id, title: `School: ${a.title}`, date: a.dueDate, time: 'All Day', category: 'Kids/School', notes: a.subject || '' })));
+      }
+      if (!list.length) { showToast('No events in current filter to export', 'error'); return; }
+      const slug = calCategoryFilter.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      downloadIcsFile(buildIcsDocument(list, `2027 Sanctuary - ${calCategoryFilter}`), `2027-Sanctuary-${slug}.ics`);
+      showToast(`Exported ${list.length} "${calCategoryFilter}" events`, 'success');
+    };
+
+    window.exportSingleEventIcs = (id) => {
+      const ev = state.calendarEvents.find(e => e.id === id);
+      if (!ev) return;
+      const slug = normalizeTitleKey(ev.title).slice(0, 24) || 'event';
+      downloadIcsFile(buildIcsDocument([ev], ev.title), `${slug}-${ev.date}.ics`);
+      showToast('Downloaded .ics — open to add to Apple Calendar!', 'success');
+    };
+
+    function matchesNativeRepeat(ev, isoDate) {
+      if (!ev.repeat || ev.repeat === 'None') return ev.date === isoDate;
+      if (isoDate < ev.date) return false;
+      if (ev.repeatUntil && isoDate > ev.repeatUntil) return false;
+      const start = new Date(ev.date + 'T12:00:00');
+      const cur = new Date(isoDate + 'T12:00:00');
+      const diffDays = Math.round((cur - start) / 86400000);
+      if (ev.repeat === 'DAILY') return true;
+      if (ev.repeat === 'WEEKLY') return diffDays % 7 === 0;
+      if (ev.repeat === 'BIWEEKLY') return diffDays % 14 === 0;
+      if (ev.repeat === 'MONTHLY') return cur.getDate() === start.getDate();
+      if (ev.repeat === 'YEARLY') return cur.getMonth() === start.getMonth() && cur.getDate() === start.getDate();
+      return false;
+    }
+
+    function getAllCalendarItemsForDate(isoDate) {
+      const items = [];
+      const dow = new Date(isoDate + 'T12:00:00').getDay();
+      const catColors = {
+        'Holiday': 'bg-terracotta text-white',
+        'Celebration': 'bg-ochre text-white',
+        'Personal Target': 'bg-forestSage text-white',
+        'Work/Business': 'bg-cerulean text-white',
+        'Kids/School': 'bg-russetBerry text-white',
+        'Faith': 'bg-velvetPlum text-white',
+        'Fitness': 'bg-aquaTeal text-white',
+        'Imported iCal': 'bg-indigoSlate text-white'
+      };
+      if (state.settings.showRhythmOverlay && (calCategoryFilter === 'All' || calCategoryFilter === 'Faith' || calCategoryFilter === 'Fitness')) {
+        if (dow === 0 && (calCategoryFilter === 'All' || calCategoryFilter === 'Faith')) {
+          items.push({ title: 'Church (2 hrs)', time: '09:00', color: 'bg-velvetPlum text-white', type: 'rhythm' });
+        } else if (dow > 0 && (calCategoryFilter === 'All' || calCategoryFilter === 'Fitness')) {
+          items.push({ title: `Workout (${state.settings.workoutSlot})`, time: state.settings.workoutSlot === 'AM' ? '05:30' : '18:30', color: 'bg-aquaTeal text-white', type: 'rhythm' });
+        }
+      }
+      state.calendarEvents.filter(e => matchesNativeRepeat(e, isoDate) && (calCategoryFilter === 'All' || e.category === calCategoryFilter)).forEach(e => {
+        items.push({
+          id: e.id,
+          title: e.title,
+          time: e.time,
+          location: e.location || '',
+          notes: e.notes,
+          source: e.source || 'native',
+          isRecurring: !!(e.isRecurring || (e.repeat && e.repeat !== 'None')),
+          color: catColors[e.category] || 'bg-cerulean text-white',
+          type: 'event'
+        });
+      });
+      if (calCategoryFilter === 'All' || calCategoryFilter === 'Work/Business') {
+        state.deadlines.filter(d => d.dueDate === isoDate).forEach(d => items.push({ title: `[${d.domain}] ${d.title}`, time: 'Due', color: 'bg-cerulean text-white', type: 'deadline' }));
+      }
+      if (calCategoryFilter === 'All' || calCategoryFilter === 'Kids/School') {
+        state.motherhood.assignments.filter(a => a.dueDate === isoDate).forEach(a => items.push({ title: a.title, time: 'School', color: 'bg-russetBerry text-white', type: 'assignment' }));
+      }
+      return items;
+    }
+
+    function renderCalendar(container) {
+      const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      const dayHeaders = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      const firstDay = new Date(calYear, calMonth, 1).getDay();
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      const importedCount = state.calendarEvents.filter(e => e.source === 'ics').length;
+
+      let cells = '';
+      for (let i = 0; i < firstDay; i++) cells += `<div class="min-h-[76px] sm:min-h-[92px] bg-surfaceAlt/50 rounded-xl"></div>`;
+      for (let day = 1; day <= daysInMonth; day++) {
+        const iso = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const items = getAllCalendarItemsForDate(iso);
+        const isSel = iso === calSelectedDate;
+        cells += `
+          <button onclick="calSelectedDate='${iso}'; renderCurrentView()" class="min-h-[76px] sm:min-h-[92px] p-1.5 rounded-xl border-2 text-left flex flex-col justify-between transition ${isSel ? 'tint-blue border-cerulean shadow-sm' : 'bg-surface border-borderWarm hover:border-cerulean/60'}">
+            <span class="text-xs font-extrabold ${isSel ? 'text-cerulean' : 'text-ink'}">${day}</span>
+            <div class="space-y-0.5 mt-1 w-full overflow-hidden">
+              ${items.slice(0, 2).map(it => `<div class="text-[9px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded truncate ${it.color}">${it.isRecurring ? '↻ ' : ''}${escapeHtml(it.title)}</div>`).join('')}
+              ${items.length > 2 ? `<div class="text-[9px] font-bold text-inkMuted pl-1">+${items.length - 2}</div>` : ''}
+            </div>
+          </button>
+        `;
+      }
+      const selectedItems = getAllCalendarItemsForDate(calSelectedDate);
+
+      container.innerHTML = `
+        <div class="space-y-5 animate-fade-in">
+          <div class="rounded-3xl p-6 bg-gradient-to-r from-[#174354] to-cerulean text-white shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-widest text-amberGold">Sunday-Start Interactive Calendar</span>
+              <h2 class="font-display text-2xl font-extrabold mt-0.5">${monthNames[calMonth]} ${calYear}</h2>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="changeCalMonth(-1)" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-extrabold">&larr;</button>
+              <button onclick="changeCalMonth(1)" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-extrabold">&rarr;</button>
+              <button onclick="state.settings.showRhythmOverlay=!state.settings.showRhythmOverlay; persistState(); renderCurrentView()" class="px-3.5 py-2 rounded-xl bg-white/15 text-xs font-bold">Rhythm: ${state.settings.showRhythmOverlay ? 'On' : 'Off'}</button>
+              <button onclick="openCalEventModal()" class="px-4 py-2 rounded-xl bg-amberGold text-[#102C36] text-xs font-extrabold shadow">+ Add Event</button>
+            </div>
+          </div>
+
+          <!-- APPLE CALENDAR / iCALENDAR (.ics) SYNC TOOLBAR -->
+          <div ondragover="event.preventDefault()" ondrop="handleIcsDrop(event)" class="rounded-3xl p-4 sm:p-5 bg-gradient-to-r from-indigoSlate to-indigoSlateLight text-white shadow-lg space-y-3 border border-white/15">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-amberGold text-[#102C36] text-[10px] font-extrabold uppercase tracking-wider">Apple Calendar (.ics) Sync</span>
+                  <span class="text-[11px] text-white/80 font-semibold">Drag &amp; drop any .ics file here</span>
+                </div>
+                <p class="text-xs text-white/90 mt-1">One-click RFC 5545 import with recurring events &amp; duplicate detection, or export back to Apple Calendar.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <label class="px-4 py-2 rounded-xl bg-amberGold hover:bg-[#F2B84B] text-[#102C36] text-xs font-extrabold shadow cursor-pointer transition">
+                  📥 Import .ics
+                  <input type="file" accept=".ics,text/calendar" onchange="handleIcsFileInput(event)" class="hidden" />
+                </label>
+                <button onclick="exportAllIcs()" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-extrabold transition">📤 Export All (.ics)</button>
+                <button onclick="exportFilteredIcs()" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-extrabold transition">Export Filter</button>
+                ${state.lastIcsImportBatch ? `<button onclick="undoLastIcsImport()" class="px-3 py-2 rounded-xl bg-terracotta hover:bg-coralClay text-white text-xs font-extrabold transition">↩ Undo Last (${state.lastIcsImportBatch.count})</button>` : ''}
+                ${importedCount > 0 ? `<button onclick="openManageImportedModal()" class="px-3 py-2 rounded-xl bg-black/25 hover:bg-black/35 text-white text-xs font-bold transition">Manage (${importedCount})</button>` : ''}
+                <button onclick="showIcalGuide=!showIcalGuide; renderCurrentView()" class="px-3 py-2 rounded-xl bg-black/20 hover:bg-black/30 text-amberGold text-xs font-extrabold transition">${showIcalGuide ? 'Hide Guide' : 'How to Sync?'}</button>
+              </div>
+            </div>
+            ${showIcalGuide ? `
+              <div class="p-3.5 rounded-2xl bg-black/25 border border-white/15 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div>
+                  <p class="font-extrabold text-amberGold">1. Export from Apple Calendar (Mac)</p>
+                  <p class="text-white/90 mt-0.5">Open Apple Calendar → select a calendar in the sidebar → click <strong>File → Export → Export...</strong> → save the <code>.ics</code> file, then drop it here.</p>
+                </div>
+                <div>
+                  <p class="font-extrabold text-amberGold">2. Open Exports on Mac or iPhone</p>
+                  <p class="text-white/90 mt-0.5">Click <strong>Export All</strong> or <strong>Add to Apple Calendar</strong> on any event. Double-click the <code>.ics</code> on Mac (or tap it on iPhone) to add straight to Apple Calendar.</p>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="flex flex-wrap gap-1.5">
+            ${['All', 'Holiday', 'Celebration', 'Personal Target', 'Work/Business', 'Kids/School', 'Faith', 'Fitness', 'Imported iCal'].map(c => `
+              <button onclick="calCategoryFilter='${c}'; renderCurrentView()" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold transition ${calCategoryFilter === c ? 'bg-terracotta text-white shadow' : 'bg-surface border border-borderWarm text-inkMuted hover:text-ink'}">${c}</button>
+            `).join('')}
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <div class="lg:col-span-2 rich-card rounded-3xl p-4">
+              <div class="grid grid-cols-7 gap-1.5 mb-2 text-center">
+                ${dayHeaders.map(h => `<div class="text-[11px] font-extrabold uppercase tracking-wider text-cerulean py-1">${h}</div>`).join('')}
+              </div>
+              <div class="grid grid-cols-7 gap-1.5">${cells}</div>
+            </div>
+
+            <div class="rich-card rounded-3xl p-5">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <p class="text-[10px] font-extrabold uppercase tracking-wider text-terracotta">Selected Day</p>
+                  <h3 class="font-display font-extrabold text-lg text-ink">${calSelectedDate}</h3>
+                </div>
+                <button onclick="openCalEventModal(null, '${calSelectedDate}')" class="px-3 py-1.5 rounded-xl bg-cerulean text-white text-xs font-bold">+ Event</button>
+              </div>
+              <div class="space-y-2.5">
+                ${selectedItems.length ? selectedItems.map(it => `
+                  <div class="p-3 rounded-2xl bg-surfaceAlt border border-borderWarm space-y-2">
+                    <div class="flex items-start justify-between gap-2">
+                      <div>
+                        <div class="flex flex-wrap items-center gap-1 mb-1">
+                          <span class="inline-block text-[10px] font-extrabold px-2 py-0.5 rounded-full ${it.color}">${it.time || 'All Day'}</span>
+                          ${it.isRecurring ? `<span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-indigoSlate text-white">↻ Recurring</span>` : ''}
+                          ${it.source === 'ics' ? `<span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-indigoSlateLight text-white">iCal</span>` : ''}
+                        </div>
+                        <p class="text-xs font-extrabold text-ink">${escapeHtml(it.title)}</p>
+                        ${it.notes ? `<p class="text-[11px] text-inkMuted mt-0.5 whitespace-pre-line">${escapeHtml(it.notes)}</p>` : ''}
+                      </div>
+                      ${it.type === 'event' ? `<button onclick="openCalEventModal('${it.id}')" class="text-xs font-extrabold text-cerulean hover:underline shrink-0">Edit</button>` : ''}
+                    </div>
+                    ${it.type === 'event' ? `
+                      <button onclick="exportSingleEventIcs('${it.id}')" class="w-full py-1.5 rounded-xl tint-indigo text-indigoSlate hover:bg-indigoSlate hover:text-white text-[11px] font-extrabold transition">
+                        📅 Add to Apple Calendar (.ics)
+                      </button>
+                    ` : ''}
+                  </div>
+                `).join('') : `<p class="text-xs text-inkMuted text-center py-6">No events on this date.</p>`}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    window.changeCalMonth = (d) => { calMonth += d; if (calMonth < 0) { calMonth = 11; calYear--; } if (calMonth > 11) { calMonth = 0; calYear++; } renderCurrentView(); };
+    window.openCalEventModal = (id = null, defDate = calSelectedDate) => {
+      const ev = id ? state.calendarEvents.find(x => x.id === id) : { title: '', date: defDate, time: '10:00', category: 'Celebration', location: '', notes: '', repeat: 'None', repeatUntil: '' };
+      openModal(id ? 'Edit Event' : 'Add Calendar Event', `
+        <form onsubmit="saveCalEvent(event, '${id || ''}')" class="space-y-3">
+          <input id="ev-title" required value="${escapeHtml(ev.title)}" placeholder="Event title" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-borderWarm text-sm font-bold" />
+          <div class="grid grid-cols-2 gap-2">
+            <input id="ev-date" type="date" required value="${ev.date}" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-borderWarm text-sm" />
+            <input id="ev-time" value="${escapeHtml(ev.time)}" placeholder="10:00 AM or All Day" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-borderWarm text-sm" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <select id="ev-cat" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-borderWarm text-sm font-bold">
+              <option ${ev.category === 'Celebration' ? 'selected' : ''}>Celebration</option>
+              <option ${ev.category === 'Holiday' ? 'selected' : ''}>Holiday</option>
+              <option ${ev.category === 'Personal Target' ? 'selected' : ''}>Personal Target</option>
+              <option ${ev.category === 'Kids/School' ? 'selected' : ''}>Kids/School</option>
+              <option ${ev.category === 'Work/Business' ? 'selected' : ''}>Work/Business</option>
+              <option ${ev.category === 'Faith' ? 'selected' : ''}>Faith</option>
+              <option ${ev.category === 'Fitness' ? 'selected' : ''}>Fitness</option>
+              <option ${ev.category === 'Imported iCal' ? 'selected' : ''}>Imported iCal</option>
+            </select>
+            <input id="ev-loc" value="${escapeHtml(ev.location || '')}" placeholder="Location (optional)" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-borderWarm text-sm" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <select id="ev-repeat" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-borderWarm text-xs font-bold">
+              <option value="None" ${(!ev.repeat || ev.repeat === 'None') ? 'selected' : ''}>Does not repeat</option>
+              <option value="DAILY" ${ev.repeat === 'DAILY' ? 'selected' : ''}>Repeats Daily</option>
+              <option value="WEEKLY" ${ev.repeat === 'WEEKLY' ? 'selected' : ''}>Repeats Weekly</option>
+              <option value="BIWEEKLY" ${ev.repeat === 'BIWEEKLY' ? 'selected' : ''}>Repeats Biweekly</option>
+              <option value="MONTHLY" ${ev.repeat === 'MONTHLY' ? 'selected' : ''}>Repeats Monthly</option>
+              <option value="YEARLY" ${ev.repeat === 'YEARLY' ? 'selected' : ''}>Repeats Yearly</option>
+            </select>
+            <input id="ev-until" type="date" value="${ev.repeatUntil || ''}" title="Repeat Until (optional)" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-borderWarm text-xs" />
+          </div>
+          <textarea id="ev-notes" rows="2" placeholder="Notes" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-borderWarm text-sm">${escapeHtml(ev.notes || '')}</textarea>
+          <div class="flex justify-between items-center pt-2">
+            <div class="flex gap-2">
+              ${id ? `<button type="button" onclick="deleteCalEvent('${id}')" class="px-3.5 py-2 rounded-xl bg-russetBerry text-white text-xs font-bold">Delete</button>` : ''}
+              ${id ? `<button type="button" onclick="exportSingleEventIcs('${id}')" class="px-3.5 py-2 rounded-xl bg-indigoSlate text-white text-xs font-bold">📤 .ics</button>` : ''}
+            </div>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-cerulean text-white text-xs font-extrabold">Save Event</button>
+          </div>
+        </form>
+      `);
+    };
+    window.saveCalEvent = (e, id) => {
+      e.preventDefault();
+      const repeat = document.getElementById('ev-repeat').value;
+      const existing = id ? state.calendarEvents.find(x => x.id === id) : {};
+      const obj = {
+        ...existing,
+        id: id || uidGen(),
+        title: document.getElementById('ev-title').value.trim(),
+        date: document.getElementById('ev-date').value,
+        time: document.getElementById('ev-time').value.trim() || 'All Day',
+        category: document.getElementById('ev-cat').value,
+        location: document.getElementById('ev-loc').value.trim(),
+        repeat,
+        repeatUntil: document.getElementById('ev-until').value,
+        isRecurring: repeat !== 'None' || !!existing?.isRecurring,
+        notes: document.getElementById('ev-notes').value.trim()
+      };
+      if (id) { const i = state.calendarEvents.findIndex(x => x.id === id); if (i >= 0) state.calendarEvents[i] = obj; } else state.calendarEvents.push(obj);
+      persistState(); closeModal(); renderCurrentView(); showToast('Event saved', 'success');
+    };
+    window.deleteCalEvent = (id) => { state.calendarEvents = state.calendarEvents.filter(x => x.id !== id); persistState(); closeModal(); renderCurrentView(); };
+
+    function renderHabits(container) {
+      const weekDays = getWeekDates(selectedHabitWeekOffset);
+      const weekKey = weekDays[0].iso;
+
+      container.innerHTML = `
+        <div class="space-y-6 animate-fade-in">
+          <div class="rounded-3xl p-6 bg-gradient-to-r from-aquaTeal to-cerulean text-white shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-widest text-amberGold">Sun–Sat Consistency Matrix</span>
+              <h2 class="font-display text-2xl font-extrabold mt-0.5">Daily &amp; Weekly Habit Trackers</h2>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="selectedHabitWeekOffset--; renderCurrentView()" class="px-3 py-2 rounded-xl bg-white/15 text-xs font-extrabold">&larr; Prev</button>
+              <button onclick="selectedHabitWeekOffset=0; renderCurrentView()" class="px-3 py-2 rounded-xl bg-amberGold text-[#102C36] text-xs font-extrabold">This Week</button>
+              <button onclick="selectedHabitWeekOffset++; renderCurrentView()" class="px-3 py-2 rounded-xl bg-white/15 text-xs font-extrabold">Next &rarr;</button>
+            </div>
+          </div>
+
+          <div class="rich-card rounded-3xl p-5 overflow-x-auto">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <h3 class="font-display font-extrabold text-base text-ink">Daily Habits</h3>
+              <div class="flex gap-2">
+                <button onclick="checkAllDailyToday()" class="px-3.5 py-2 rounded-xl bg-forestSage text-white text-xs font-extrabold shadow">✓ Check All Today</button>
+                <button onclick="openHabitModal('daily')" class="px-3.5 py-2 rounded-xl bg-cerulean text-white text-xs font-extrabold shadow">+ Add Habit</button>
+              </div>
+            </div>
+            <table class="w-full min-w-[560px] text-left">
+              <thead>
+                <tr class="border-b-2 border-borderWarm text-[11px] uppercase tracking-wider text-cerulean">
+                  <th class="pb-2.5 font-extrabold">Habit</th>
+                  ${weekDays.map(d => `<th class="pb-2.5 text-center font-extrabold">${d.label}<br><span class="text-[10px] text-inkMuted">${d.num}</span></th>`).join('')}
+                  <th class="pb-2.5 text-right font-extrabold">Del</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-borderWarm/60">
+                ${state.dailyHabits.map(h => {
+                  const streak = weekDays.filter(d => h.checks && h.checks[d.iso]).length;
+                  return `
+                    <tr>
+                      <td class="py-3 pr-3">
+                        <p class="text-xs font-extrabold text-ink">${escapeHtml(h.name)}</p>
+                        <p class="text-[10px] font-bold text-terracotta">${escapeHtml(h.category)} · 🔥 ${streak}/7</p>
+                      </td>
+                      ${weekDays.map(d => {
+                        const checked = !!(h.checks && h.checks[d.iso]);
+                        return `<td class="py-3 text-center"><button onclick="toggleDailyHabit('${h.id}', '${d.iso}')" class="w-8 h-8 rounded-xl border-2 inline-flex items-center justify-center text-xs font-extrabold transition ${checked ? 'bg-forestSage border-forestSage text-white shadow-sm' : 'bg-surfaceAlt border-borderWarm hover:border-cerulean text-transparent'}">✓</button></td>`;
+                      }).join('')}
+                      <td class="py-3 text-right"><button onclick="deleteHabit('daily','${h.id}')" class="text-xs font-bold text-inkMuted hover:text-russetBerry">✕</button></td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="rich-card rounded-3xl p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 class="font-display font-extrabold text-base text-ink">Weekly Habits</h3>
+                <p class="text-xs font-semibold text-inkMuted">Week of ${weekKey}</p>
+              </div>
+              <div class="flex gap-2">
+                <button onclick="checkAllWeekly('${weekKey}')" class="px-3.5 py-2 rounded-xl bg-forestSage text-white text-xs font-extrabold shadow">✓ Check All Weekly</button>
+                <button onclick="openHabitModal('weekly')" class="px-3.5 py-2 rounded-xl bg-ochre text-white text-xs font-extrabold shadow">+ Add Weekly</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              ${state.weeklyHabits.map(h => {
+                const checked = !!(h.checks && h.checks[weekKey]);
+                return `
+                  <div class="p-3.5 rounded-2xl border-2 ${checked ? 'tint-sage border-forestSage/40' : 'bg-surfaceAlt border-borderWarm'} flex items-center justify-between gap-3">
+                    <button onclick="toggleWeeklyHabit('${h.id}', '${weekKey}')" class="flex items-center gap-3 text-left flex-1 min-w-0">
+                      <span class="w-6 h-6 rounded-lg flex items-center justify-center shrink-0 text-xs font-extrabold ${checked ? 'bg-forestSage text-white' : 'bg-surface border-2 border-borderWarm'}">${checked ? '✓' : ''}</span>
+                      <div class="min-w-0">
+                        <p class="text-xs font-extrabold ${checked ? 'line-through text-inkMuted' : 'text-ink'} truncate">${escapeHtml(h.name)}</p>
+                        <p class="text-[10px] font-bold text-inkMuted">${escapeHtml(h.category)}</p>
+                      </div>
+                    </button>
+                    <button onclick="deleteHabit('weekly','${h.id}')" class="text-xs font-bold text-inkMuted hover:text-russetBerry">✕</button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    window.toggleDailyHabit = (id, iso) => { const h = state.dailyHabits.find(x => x.id === id); if (h) { h.checks = h.checks || {}; h.checks[iso] = !h.checks[iso]; persistState(); renderCurrentView(); } };
+    window.toggleWeeklyHabit = (id, wk) => { const h = state.weeklyHabits.find(x => x.id === id); if (h) { h.checks = h.checks || {}; h.checks[wk] = !h.checks[wk]; persistState(); renderCurrentView(); } };
+    window.checkAllDailyToday = () => { const t = todayISO(); state.dailyHabits.forEach(h => { h.checks = h.checks || {}; h.checks[t] = true; }); persistState(); renderCurrentView(); showToast('All daily habits checked for today!', 'success'); };
+    window.checkAllWeekly = (wk) => { state.weeklyHabits.forEach(h => { h.checks = h.checks || {}; h.checks[wk] = true; }); persistState(); renderCurrentView(); showToast('All weekly habits checked!', 'success'); };
+    window.openHabitModal = (type) => openModal(`Add ${type === 'daily' ? 'Daily' : 'Weekly'} Habit`, `<form onsubmit="saveHabit(event, '${type}')" class="space-y-3"><input id="hb-name" required placeholder="Habit name" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-borderWarm text-sm" /><input id="hb-cat" required value="Health" placeholder="Category" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-borderWarm text-sm" /><button type="submit" class="w-full py-2.5 rounded-xl bg-cerulean text-white text-xs font-extrabold">Save Habit</button></form>`);
+    window.saveHabit = (e, type) => { e.preventDefault(); (type === 'daily' ? state.dailyHabits : state.weeklyHabits).push({ id: uidGen(), name: document.getElementById('hb-name').value.trim(), category: document.getElementById('hb-cat').value.trim(), checks: {} }); persistState(); closeModal(); renderCurrentView(); };
+    window.deleteHabit = (type, id) => { if (type === 'daily') state.dailyHabits = state.dailyHabits.filter(x => x.id !== id); else state.weeklyHabits = state.weeklyHabits.filter(x => x.id !== id); persistState(); renderCurrentView(); };
+
+    function renderDeadlines(container) {
+      const list = state.deadlines.filter(d => deadlineFilter === 'All' ? true : deadlineFilter === 'Active' ? !d.completed : deadlineFilter === 'Completed' ? d.completed : d.domain === deadlineFilter).sort((a, b) => a.dueDate.localeCompare(b.dueDate));
+      container.innerHTML = `
+        <div class="space-y-5 animate-fade-in">
+          <div class="rounded-3xl p-6 bg-gradient-to-r from-[#102C36] to-cerulean text-white shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-widest text-amberGold">Synced to 2027 Calendar</span>
+              <h2 class="font-display text-2xl font-extrabold mt-0.5">Work &amp; Business Deadlines</h2>
+            </div>
+            <button onclick="openDeadlineModal()" class="px-4 py-2.5 rounded-xl bg-amberGold text-[#102C36] text-xs font-extrabold shadow">+ Add Deadline</button>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            ${['All', 'Work', 'Business', 'Active', 'Completed'].map(f => `
+              <button onclick="deadlineFilter='${f}'; renderCurrentView()" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold ${deadlineFilter === f ? 'bg-terracotta text-white shadow' : 'bg-surface border border-borderWarm text-inkMuted'}">${f}</button>
+            `).join('')}
+          </div>
+
+          <div class="space-y-3">
+            ${list.map(d => {
+              const left = daysUntil(d.dueDate);
+              return `
+                <div class="rich-card rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div class="flex items-start gap-3">
+                    <button onclick="toggleDeadline('${d.id}')" class="mt-0.5 w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 text-xs font-extrabold ${d.completed ? 'bg-forestSage border-forestSage text-white' : 'bg-surface border-cerulean'}">${d.completed ? '✓' : ''}</button>
+                    <div>
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-sm font-extrabold ${d.completed ? 'line-through text-inkMuted' : 'text-ink'}">${escapeHtml(d.title)}</span>
+                        <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${d.domain === 'Work' ? 'bg-cerulean text-white' : 'bg-ochre text-white'}">${d.domain}</span>
+                        <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${d.priority === 'High' ? 'bg-russetBerry text-white' : 'bg-surfaceAlt text-ink'}">${d.priority}</span>
+                      </div>
+                      ${d.notes ? `<p class="text-xs text-inkMuted mt-1">${escapeHtml(d.notes)}</p>` : ''}
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-3 self-end sm:self-center">
+                    <span class="text-xs font-extrabold ${left < 0 && !d.completed ? 'text-russetBerry' : 'text-cerulean'}">${d.dueDate} (${d.completed ? 'Done' : left < 0 ? 'Overdue' : left + 'd'})</span>
+                    <button onclick="deleteDeadline('${d.id}')" class="text-xs font-bold text-inkMuted hover:text-russetBerry">✕</button>
+                  </div>
+                </div>
+              `;
+            }).join('') || `<div class="rich-card rounded-2xl p-8 text-center text-xs text-inkMuted">No deadlines match this filter.</div>`}
+          </div>
+        </div>
+      `;
+    }
+    window.toggleDeadline = (id) => { const d = state.deadlines.find(x => x.id === id); if (d) { d.completed = !d.completed; persistState(); renderCurrentView(); } };
+    window.openDeadlineModal = (id = null, defDom = 'Work') => openModal('Add Work / Business Deadline', `
+      <form onsubmit="saveDeadline(event)" class="space-y-3">
+        <input id="dl-title" required placeholder="Deadline Title" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-borderWarm text-sm" />
+        <div class="grid grid-cols-3 gap-2">
+          <select id="dl-domain" class="px-2.5 py-2.5 rounded-xl bg-white border border-borderWarm text-xs font-bold"><option ${defDom === 'Work' ? 'selected' : ''}>Work</option><option ${defDom === 'Business' ? 'selected' : ''}>Business</option></select>
+          <select id="dl-prio" class="px-2.5 py-2.5 rounded-xl bg-white border border-borderWarm text-xs font-bold"><option>High</option><option>Medium</option><option>Low</option></select>
+          <input id="dl-date" type="date" required value="2027-02-01" class="px-2.5 py-2.5 rounded-xl bg-white border border-borderWarm text-xs" />
+        </div>
+        <textarea id="dl-notes" rows="2" placeholder="Notes..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-borderWarm text-sm"></textarea>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-cerulean text-white text-xs font-extrabold">Save Deadline</button>
+      </form>
+    `);
+    window.saveDeadline = (e) => {
+      e.preventDefault();
+      state.deadlines.push({ id: uidGen(), title: document.getElementById('dl-title').value.trim(), domain: document.getElementById('dl-domain').value, priority: document.getElementById('dl-prio').value, dueDate: document.getElementById('dl-date').value, notes: document.getElementById('dl-notes').value.trim(), completed: false });
+      persistState(); closeModal(); renderCurrentView(); showToast('Deadline synced to 2027 Calendar', 'success');
+    };
+    window.deleteDeadline = (id) => { state.deadlines = state.deadlines.filter(x => x.id !== id); persistState(); renderCurrentView(); };
+
+    function renderJournal(container) {
+      const prompt = JOURNAL_PROMPTS[journalPromptIdx % JOURNAL_PROMPTS.length];
+      const filtered = journalEntries.filter(e => (!journalSearch || (e.title + ' ' + e.content).toLowerCase().includes(journalSearch.toLowerCase())) && (journalFilter === 'All' || e.mode === journalFilter));
+
+      container.innerHTML = `
+        <div class="space-y-6 animate-fade-in">
+          <div class="rounded-3xl p-6 bg-gradient-to-r from-velvetPlum to-terracotta text-white shadow-lg">
+            <span class="text-[11px] font-extrabold uppercase tracking-widest text-amberGold">Guided Prompts &amp; Freeform</span>
+            <h2 class="font-display text-2xl font-extrabold mt-0.5">2027 Journal</h2>
+          </div>
+
+          <div class="rich-card rounded-3xl p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="inline-flex p-1 bg-surfaceAlt rounded-xl border border-borderWarm">
+                <button onclick="journalMode='Guided'; renderCurrentView()" class="px-4 py-1.5 rounded-lg text-xs font-extrabold ${journalMode === 'Guided' ? 'bg-velvetPlum text-white shadow' : 'text-inkMuted'}">Guided Prompts</button>
+                <button onclick="journalMode='Freeform'; renderCurrentView()" class="px-4 py-1.5 rounded-lg text-xs font-extrabold ${journalMode === 'Freeform' ? 'bg-velvetPlum text-white shadow' : 'text-inkMuted'}">Freeform</button>
+              </div>
+              ${journalMode === 'Guided' ? `<button onclick="journalPromptIdx++; renderCurrentView()" class="px-3.5 py-1.5 rounded-xl bg-ochre text-white text-xs font-extrabold">↻ Next Prompt</button>` : ''}
+            </div>
+
+            ${journalMode === 'Guided' ? `
+              <div class="p-4 rounded-2xl tint-plum border-2 border-velvetPlum/30">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-velvetPlum">${prompt.category}</span>
+                <p class="text-sm font-extrabold text-ink mt-1">${prompt.text}</p>
+              </div>
+            ` : ''}
+
+            <form onsubmit="saveJournalEntry(event)" class="space-y-3">
+              <input id="j-title" required placeholder="Entry title..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-borderWarm text-sm font-bold" />
+              <textarea id="j-content" required rows="4" placeholder="Write freely..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-borderWarm text-sm"></textarea>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex gap-2">
+                  <select id="j-mood" class="px-3 py-2 rounded-xl bg-white border border-borderWarm text-xs font-bold"><option>Energized</option><option>Peaceful</option><option>Grateful</option><option>Reflective</option></select>
+                  <select id="j-pillar" class="px-3 py-2 rounded-xl bg-white border border-borderWarm text-xs font-bold"><option>Personal Growth</option><option>Faith</option><option>Motherhood</option><option>Career</option><option>Business</option><option>Health</option><option>Homesteading</option></select>
+                </div>
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-velvetPlum text-white text-xs font-extrabold shadow">Save Entry</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${filtered.map(e => `
+              <div class="rich-card rounded-3xl p-5 space-y-2">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-velvetPlum text-white">${e.mode} · ${e.pillar} · ${e.mood}</span>
+                    <h4 class="font-display font-extrabold text-base text-ink mt-2">${escapeHtml(e.title)}</h4>
+                    <p class="text-[11px] font-semibold text-inkMuted">${e.date}</p>
+                  </div>
+                  <button onclick="deleteJournalEntry('${e.id}')" class="text-xs font-bold text-inkMuted hover:text-russetBerry">✕</button>
+                </div>
+                ${e.prompt ? `<p class="text-xs italic font-semibold text-velvetPlum">"${escapeHtml(e.prompt)}"</p>` : ''}
+                <p class="text-xs text-ink leading-relaxed whitespace-pre-line">${escapeHtml(e.content)}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+    window.saveJournalEntry = async (e) => {
+      e.preventDefault();
+      const entry = { date: todayISO(), mode: journalMode, prompt: journalMode === 'Guided' ? JOURNAL_PROMPTS[journalPromptIdx % JOURNAL_PROMPTS.length].text : '', title: document.getElementById('j-title').value.trim(), content: document.getElementById('j-content').value.trim(), mood: document.getElementById('j-mood').value, pillar: document.getElementById('j-pillar').value, createdAt: Date.now() };
+      if (firebaseReady && currentUser) {
+        try { await addDoc(collection(db, 'artifacts', appId, 'users', currentUser.uid, 'journal_entries'), entry); showToast('Journal synced to cloud!', 'success'); }
+        catch { journalEntries.unshift({ id: uidGen(), ...entry }); saveLocalBackup(); }
+      } else { journalEntries.unshift({ id: uidGen(), ...entry }); saveLocalBackup(); showToast('Journal entry saved', 'success'); }
+      renderCurrentView();
+    };
+    window.deleteJournalEntry = async (id) => {
+      journalEntries = journalEntries.filter(x => x.id !== id);
+      saveLocalBackup();
+      if (firebaseReady && currentUser) { try { await deleteDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'journal_entries', id)); } catch {} }
+      renderCurrentView();
+    };
+
+    let pendingCompressedImage = '';
+    function renderVision(container) {
+      const pillars = ['All', 'Health', 'Finances', 'Faith', 'Career', 'Business', 'Motherhood', 'Homesteading', 'Personal Growth'];
+      const cards = visionCards.filter(c => visionFilter === 'All' || c.pillar === visionFilter);
+
+      container.innerHTML = `
+        <div class="space-y-5 animate-fade-in">
+          <div class="rounded-3xl p-6 hero-surface text-white shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-widest text-amberGold">Visual Inspiration</span>
+              <h2 class="font-display text-2xl font-extrabold mt-0.5">2027 Vision Board</h2>
+            </div>
+            <button onclick="openVisionModal()" class="px-4 py-2.5 rounded-xl bg-amberGold text-[#102C36] text-xs font-extrabold shadow">+ Add Vision Card</button>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5">
+            ${pillars.map(p => `<button onclick="visionFilter='${p}'; renderCurrentView()" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold ${visionFilter === p ? 'bg-terracotta text-white shadow' : 'bg-surface border border-borderWarm text-inkMuted'}">${p}</button>`).join('')}
+          </div>
+
+          <div class="vision-masonry">
+            ${cards.map(c => `
+              <div class="vision-item rounded-3xl overflow-hidden shadow-lg relative group ${c.imageData || c.imageUrl ? 'rich-card' : 'text-white'}" style="${!(c.imageData || c.imageUrl) ? `background-color:${c.bg || '#1E658C'}` : ''}">
+                <button onclick="deleteVisionCard('${c.id}')" class="absolute top-3 right-3 z-10 w-7 h-7 rounded-full bg-black/40 text-white text-xs font-bold flex items-center justify-center hover:bg-black/60">✕</button>
+                ${c.imageData || c.imageUrl ? `
+                  <img src="${escapeHtml(c.imageData || c.imageUrl)}" alt="${escapeHtml(c.title)}" class="w-full h-auto object-cover" onerror="this.src='https://placehold.co/600x400/1E658C/FAF4EC?text=2027+Vision'" />
+                  <div class="p-4">
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-terracotta">${escapeHtml(c.pillar)}</span>
+                    <h4 class="font-display font-extrabold text-sm text-ink mt-0.5">${escapeHtml(c.title)}</h4>
+                    ${c.text ? `<p class="text-xs text-inkMuted mt-1">${escapeHtml(c.text)}</p>` : ''}
+                  </div>
+                ` : `
+                  <div class="p-6">
+                    <span class="text-[10px] font-extrabold uppercase tracking-widest bg-black/20 px-2.5 py-1 rounded-full">${escapeHtml(c.pillar)}</span>
+                    <h4 class="font-display font-extrabold text-xl mt-3">${escapeHtml(c.title)}</h4>
+                    <p class="text-xs text-white/90 mt-2 leading-relaxed font-medium">${escapeHtml(c.text)}</p>
+                  </div>
+                `}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+    window.openVisionModal = () => {
+      pendingCompressedImage = '';
+      openModal('Add Vision Board Card', `
+        <form onsubmit="saveVisionCard(event)" class="space-y-3">
+          <div class="grid grid-cols-2 gap-2">
+            <select id="vc-pillar" class="px-3 py-2.5 rounded-xl bg-white border border-borderWarm text-xs font-bold"><option>Health</option><option>Finances</option><option>Faith</option><option>Career</option><option>Business</option><option>Motherhood</option><option>Homesteading</option><option>Personal Growth</option></select>
+            <select id="vc-bg" class="px-3 py-2.5 rounded-xl bg-white border border-borderWarm text-xs font-bold"><option value="#C24D2C">Fired Terracotta</option><option value="#1E658C">Coastal Cerulean</option><option value="#266B4E">Botanical Forest</option><option value="#C4821A">Burnished Ochre</option><option value="#7A3554">Velvet Plum</option></select>
+          </div>
+          <input id="vc-title" required placeholder="Card title / affirmation..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-borderWarm text-sm font-bold" />
+          <textarea id="vc-text" rows="2" placeholder="Caption or quote..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-borderWarm text-sm"></textarea>
+          <div class="p-3 rounded-xl bg-surfaceAlt border border-borderWarm space-y-1.5">
+            <label class="block text-xs font-extrabold text-ink">Upload Photo (Auto-compressed for sync)</label>
+            <input type="file" accept="image/*" onchange="handleVisionImageUpload(event)" class="text-xs w-full" />
+            <p id="vc-upload-status" class="text-[11px] font-bold text-forestSage hidden">Photo compressed &amp; ready!</p>
+          </div>
+          <input id="vc-url" placeholder="Or paste an Image URL (optional)" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-borderWarm text-xs" />
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-terracotta text-white text-xs font-extrabold">Add to Vision Board</button>
+        </form>
+      `);
+    };
+    window.handleVisionImageUpload = (e) => {
+      const file = e.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const max = 600; let w = img.width, h = img.height;
+          if (w > max || h > max) { if (w > h) { h = Math.round(h * max / w); w = max; } else { w = Math.round(w * max / h); h = max; } }
+          const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(img, 0, 0, w, h);
+          pendingCompressedImage = c.toDataURL('image/jpeg', 0.72);
+          document.getElementById('vc-upload-status').classList.remove('hidden');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    };
+    window.saveVisionCard = async (e) => {
+      e.preventDefault();
+      const imageUrl = document.getElementById('vc-url').value.trim();
+      const card = { type: (pendingCompressedImage || imageUrl) ? 'image' : 'quote', pillar: document.getElementById('vc-pillar').value, bg: document.getElementById('vc-bg').value, title: document.getElementById('vc-title').value.trim(), text: document.getElementById('vc-text').value.trim(), imageData: pendingCompressedImage || '', imageUrl: imageUrl || '', createdAt: Date.now() };
+      if (firebaseReady && currentUser) {
+        try { await addDoc(collection(db, 'artifacts', appId, 'users', currentUser.uid, 'vision_cards'), card); showToast('Vision card synced!', 'success'); }
+        catch { visionCards.unshift({ id: uidGen(), ...card }); saveLocalBackup(); }
+      } else { visionCards.unshift({ id: uidGen(), ...card }); saveLocalBackup(); showToast('Vision card added', 'success'); }
+      closeModal(); renderCurrentView();
+    };
+    window.deleteVisionCard = async (id) => {
+      visionCards = visionCards.filter(x => x.id !== id); saveLocalBackup();
+      if (firebaseReady && currentUser) { try { await deleteDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'vision_cards', id)); } catch {} }
+      renderCurrentView();
+    };
+
+    function renderSettings(container) {
+      const curTheme = state.settings.theme || 'coastal';
+      const themes = [
+        { id: 'coastal', name: 'Coastal Terracotta & Deep Blue', desc: 'Deep Petrol Teal, Cerulean Blue, Fired Terracotta, Botanical Forest & Burnished Ochre on Warm Sandstone', swatches: ['#102C36', '#1E658C', '#C24D2C', '#266B4E', '#C4821A'] },
+        { id: 'botanical', name: 'Botanical Emerald & Saffron', desc: 'Deep Forest Pine, Lush Emerald, Spiced Saffron Gold, Rich Teal & Terracotta Clay on Warm Parchment', swatches: ['#133126', '#266B4E', '#C4821A', '#147A82', '#C24D2C'] },
+        { id: 'midnight', name: 'Midnight Slate & Spiced Orchard', desc: 'Moody Deep Indigo-Slate Dark Mode with Copper Terracotta, Luminous Cerulean, Emerald & Honey Gold', swatches: ['#131B26', '#1D2838', '#C24D2C', '#2C7DA0', '#E6A83A'] }
+      ];
+
+      container.innerHTML = `
+        <div class="space-y-6 animate-fade-in">
+          <div class="rounded-3xl p-6 hero-surface text-white shadow-lg">
+            <span class="text-[11px] font-extrabold uppercase tracking-widest text-amberGold">Personalization, Sync &amp; Install</span>
+            <h2 class="font-display text-2xl font-extrabold mt-0.5">Settings &amp; Rich Color Themes</h2>
+          </div>
+
+          <!-- 3 Rich Themes -->
+          <div class="rich-card rounded-3xl p-5 space-y-3">
+            <h3 class="font-display font-extrabold text-base text-ink">Choose Your Rich Color Palette</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              ${themes.map(th => `
+                <button onclick="state.settings.theme='${th.id}'; persistState(); renderCurrentView(); showToast('Theme applied!', 'success')"
+                  class="p-4 rounded-2xl border-2 text-left flex flex-col justify-between transition ${curTheme === th.id ? 'tint-blue border-cerulean shadow-md' : 'bg-surfaceAlt border-borderWarm hover:border-cerulean/50'}">
+                  <div>
+                    <div class="flex items-center gap-1.5 mb-3">
+                      ${th.swatches.map(hex => `<span class="w-6 h-6 rounded-full border-2 border-white shadow-sm" style="background:${hex}"></span>`).join('')}
+                    </div>
+                    <h4 class="font-display font-extrabold text-sm text-ink">${th.name}</h4>
+                    <p class="text-[11px] text-inkMuted mt-1 leading-relaxed">${th.desc}</p>
+                  </div>
+                  <span class="mt-3 inline-block text-[11px] font-extrabold ${curTheme === th.id ? 'text-cerulean' : 'text-inkMuted'}">${curTheme === th.id ? '✓ Active Theme' : 'Select Theme'}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="rich-card rounded-3xl p-5 space-y-4">
+              <h3 class="font-display font-extrabold text-base text-ink">Account &amp; Cross-Device Sync</h3>
+              <p class="text-xs text-inkMuted">Signed in as: <strong class="text-ink">${escapeHtml(currentUser?.email || (currentUser ? 'Private Cloud Session' : 'Local Device Mode'))}</strong></p>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="openAuthScreen()" class="px-4 py-2.5 rounded-xl bg-cerulean text-white text-xs font-extrabold">Sign In / Switch Account</button>
+                ${currentUser ? `<button onclick="handleSignOut()" class="px-4 py-2.5 rounded-xl bg-russetBerry text-white text-xs font-extrabold">Sign Out</button>` : ''}
+                <button onclick="openInstallModal()" class="px-4 py-2.5 rounded-xl bg-amberGold text-[#102C36] text-xs font-extrabold">📱 Install Guide</button>
+              </div>
+            </div>
+
+            <div class="rich-card rounded-3xl p-5 space-y-4">
+              <h3 class="font-display font-extrabold text-base text-ink">JSON Backup &amp; Apple Calendar (.ics)</h3>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="exportBackupJSON()" class="px-4 py-2.5 rounded-xl bg-forestSage text-white text-xs font-extrabold">Export JSON Backup</button>
+                <label class="px-4 py-2.5 rounded-xl bg-ochre text-white text-xs font-extrabold cursor-pointer">
+                  Import JSON
+                  <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden" />
+                </label>
+                <label class="px-4 py-2.5 rounded-xl bg-indigoSlate text-white text-xs font-extrabold cursor-pointer">
+                  📥 Import .ics
+                  <input type="file" accept=".ics,text/calendar" onchange="handleIcsFileInput(event)" class="hidden" />
+                </label>
+                <button onclick="exportAllIcs()" class="px-4 py-2.5 rounded-xl bg-indigoSlateLight text-white text-xs font-extrabold">📤 Export .ics</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    window.exportBackupJSON = () => {
+      const blob = new Blob([JSON.stringify({ state, journalEntries, visionCards, exportedAt: new Date().toISOString() }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `2027-sanctuary-backup-${todayISO()}.json`; a.click();
+      showToast('Backup downloaded', 'success');
+    };
+    window.importBackupJSON = (e) => {
+      const file = e.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed.state) state = { ...createDefaultState(), ...parsed.state };
+          if (Array.isArray(parsed.journalEntries)) journalEntries = parsed.journalEntries;
+          if (Array.isArray(parsed.visionCards)) visionCards = parsed.visionCards;
+          persistState(); renderCurrentView(); showToast('Backup imported!', 'success');
+        } catch { showToast('Invalid JSON file', 'error'); }
+      };
+      reader.readAsText(file);
+    };
+
+    // =========================================================================
+    // 14. INITIALIZE APP
+    // =========================================================================
+    applyTheme();
+    updateAppTitles();
+    renderNavigation();
+    renderCurrentView();
+    initAuth();
+  </script>
+</body>
+</html>
